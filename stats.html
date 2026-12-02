@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>أسئلة شات المكتبة — الأكثر سؤالًا</title>
+<style>
+  body{font-family:Tahoma,Arial,sans-serif;background:#f4f6f5;margin:0;padding:16px;color:#173a30}
+  h2{color:#0c6b57;font-size:20px}
+  table{width:100%;background:#fff;border-collapse:collapse;border-radius:8px;overflow:hidden}
+  td{padding:10px;border-bottom:1px solid #e5eae8;font-size:14px}
+  td.n{text-align:center;width:50px;font-weight:bold}
+  .foot{color:#7a8a85;font-size:12px;margin-top:14px}
+</style>
+</head>
+<body>
+<h2>أسئلة شات المكتبة — الأكثر سؤالًا</h2>
+<p style="font-size:15px">إجمالي الأسئلة: <b id="total">…</b></p>
+<table id="tbl"></table>
+<p class="foot">مكتبة كلية طب الأسنان – جامعة المنوفية</p>
+<script>
+var EP='https://script.google.com/macros/s/AKfycbzhl5wFeBb3NqACm-AAhzIuZ_oRtcuAcXubagKz6o9Hg6qk3DZ7Azof__Z8HRvBe9cH/exec?view=5bf7412bac7e25a9e7daa698a8d93f23&format=json&callback=renderStats';
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function renderStats(d){
+  document.getElementById('total').textContent=d.total;
+  var h='';
+  for(var i=0;i<d.questions.length;i++){
+    h+='<tr><td>'+(i+1)+'. '+esc(d.questions[i].q)+'</td><td class="n">'+d.questions[i].n+'</td></tr>';
+  }
+  if(!d.questions.length){h='<tr><td>لا توجد أسئلة بعد.</td><td class="n"></td></tr>'}
+  document.getElementById('tbl').innerHTML=h;
+}
+function loadStats(){
+  var s=document.createElement('script');
+  s.src=EP+'&_='+Date.now();
+  document.body.appendChild(s);
+}
+loadStats();
+setInterval(loadStats,30000);
+</script>
+</body>
+</html>
