@@ -436,7 +436,15 @@ function addMsg(txt,who){
   body.scrollTop=body.scrollHeight;
 }
 function botSay(t){addMsg(t,'bot')}
+const LOG_URL='https://script.google.com/macros/s/AKfycbzhl5wFeBb3NqACm-AAhzIuZ_oRtcuAcXubagKz6o9Hg6qk3DZ7Azof__Z8HRvBe9cH/exec';
+function logQuestion(t){
+  try{
+    if(!LOG_URL)return;
+    fetch(LOG_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:String(t).slice(0,300)}).catch(function(){});
+  }catch(e){}
+}
 function userSay(t){
+  logQuestion(t);
   addMsg(t,'user');
   const ty=document.createElement('div');
   ty.className='typing'; ty.textContent='بيكتب…';
