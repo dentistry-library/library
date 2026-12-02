@@ -12,17 +12,47 @@
   td{padding:10px;border-bottom:1px solid #e5eae8;font-size:14px}
   td.n{text-align:center;width:50px;font-weight:bold}
   .foot{color:#7a8a85;font-size:12px;margin-top:14px}
+  #gate{max-width:340px;margin:60px auto;background:#fff;border-radius:10px;padding:24px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+  #gate h2{margin-top:0}
+  #gate input{width:100%;box-sizing:border-box;padding:10px;font-size:15px;border:1px solid #cfd8d5;border-radius:8px;margin-bottom:10px;font-family:inherit}
+  #gate button{width:100%;padding:10px;font-size:15px;background:#0c6b57;color:#fff;border:0;border-radius:8px;cursor:pointer;font-family:inherit}
+  #gate .err{color:#b3261e;font-size:13px;min-height:18px;margin-bottom:8px}
+  #content{display:none}
 </style>
 </head>
 <body>
-<h2>أسئلة شات المكتبة — الأكثر سؤالًا</h2>
-<p style="font-size:15px">إجمالي الأسئلة: <b id="total">…</b></p>
-<table id="tbl"></table>
-<p class="foot">مكتبة كلية طب الأسنان – جامعة المنوفية</p>
+<div id="gate">
+  <h2>أسئلة شات المكتبة</h2>
+  <div class="err" id="err"></div>
+  <input id="key" type="password" placeholder="مفتاح العرض" autocomplete="off">
+  <button id="go">عرض</button>
+</div>
+<div id="content">
+  <h2>أسئلة شات المكتبة — الأكثر سؤالًا</h2>
+  <p style="font-size:15px">إجمالي الأسئلة: <b id="total">…</b></p>
+  <table id="tbl"></table>
+  <p class="foot">مكتبة كلية طب الأسنان – جامعة المنوفية</p>
+</div>
 <script>
-var EP='https://script.google.com/macros/s/AKfycbzhl5wFeBb3NqACm-AAhzIuZ_oRtcuAcXubagKz6o9Hg6qk3DZ7Azof__Z8HRvBe9cH/exec?view=5bf7412bac7e25a9e7daa698a8d93f23&format=json&callback=renderStats';
+var EP='https://script.google.com/macros/s/AKfycbzhl5wFeBb3NqACm-AAhzIuZ_oRtcuAcXubagKz6o9Hg6qk3DZ7Azof__Z8HRvBe9cH/exec';
+var K='libstats_key', timer=null;
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function getKey(){try{return localStorage.getItem(K)||''}catch(e){return ''}}
+function setKey(v){try{localStorage.setItem(K,v)}catch(e){}}
+function clearKey(){try{localStorage.removeItem(K)}catch(e){}}
+function showGate(msg){
+  document.getElementById('content').style.display='none';
+  document.getElementById('gate').style.display='block';
+  document.getElementById('err').textContent=msg||'';
+  if(timer){clearInterval(timer);timer=null}
+}
+function showContent(){
+  document.getElementById('gate').style.display='none';
+  document.getElementById('content').style.display='block';
+  if(!timer){timer=setInterval(loadStats,30000)}
+}
 function renderStats(d){
+  if(!d||typeof d.total==='undefined'){badKey();return}
   document.getElementById('total').textContent=d.total;
   var h='';
   for(var i=0;i<d.questions.length;i++){
@@ -30,14 +60,27 @@ function renderStats(d){
   }
   if(!d.questions.length){h='<tr><td>لا توجد أسئلة بعد.</td><td class="n"></td></tr>'}
   document.getElementById('tbl').innerHTML=h;
+  showContent();
 }
+function badKey(){clearKey();showGate('المفتاح غير صحيح')}
 function loadStats(){
+  var k=getKey();
+  if(!k){showGate('');return}
   var s=document.createElement('script');
-  s.src=EP+'&_='+Date.now();
+  s.src=EP+'?view='+encodeURIComponent(k)+'&format=json&callback=renderStats&_='+Date.now();
+  s.onload=function(){s.remove()};
+  s.onerror=function(){s.remove();badKey()};
   document.body.appendChild(s);
 }
+document.getElementById('go').onclick=function(){
+  var v=document.getElementById('key').value.trim();
+  if(!v)return;
+  setKey(v);loadStats();
+};
+document.getElementById('key').addEventListener('keydown',function(e){
+  if(e.key==='Enter'){document.getElementById('go').click()}
+});
 loadStats();
-setInterval(loadStats,30000);
 </script>
 </body>
 </html>
