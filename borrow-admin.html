@@ -94,6 +94,7 @@ body.busy #bbox .go:after{content:"";display:inline-block;width:14px;height:14px
     <button id="t-bk" onclick="tab('bk')">الكتب</button>
     <button id="t-stu" onclick="tab('stu')">الطلاب</button>
     <button id="t-q" onclick="tab('q')">أسئلة الشات</button>
+    <button id="t-set" onclick="tab('set')">الإعدادات</button>
   </div>
   <div class="err" id="app-err"></div><div class="ok" id="app-ok"></div>
   <div class="card">
@@ -133,7 +134,7 @@ function merge(a,b){for(var k in b)a[k]=b[k];return a}
 function showApp(ok){document.getElementById('gate').classList.toggle('hidden',ok);document.getElementById('app').classList.toggle('hidden',!ok)}
 function badAuth(){clearCreds();showApp(false);document.getElementById('g-err').textContent='بيانات الدخول غير صحيحة'}
 function say(t,bad){document.getElementById('app-err').textContent=bad?t:'';document.getElementById('app-ok').textContent=bad?'':t}
-var EMS={auth:'انتهت الجلسة، سجّل دخولك تاني',days:'عدد الأيام غير صحيح (١ إلى ٦٠)',date:'التاريخ غير صحيح',conflict:'المدة الجديدة تتعارض مع حجز تاني للكتاب',loan:'الاستعارة غير موجودة',email:'الطالب غير موجود',name:'اكتب الاسم ثلاثي',phone:'رقم الموبايل غير صحيح',net:'مشكلة اتصال، حاول تاني'};
+var EMS={auth:'انتهت الجلسة، سجّل دخولك تاني',days:'عدد الأيام غير صحيح (١ إلى ٦٠)',date:'التاريخ غير صحيح',conflict:'المدة الجديدة تتعارض مع حجز تاني للكتاب',loan:'الاستعارة غير موجودة',email:'الطالب غير موجود',name:'اكتب الاسم ثلاثي',phone:'رقم الموبايل غير صحيح',user:'اسم المستخدم حروف وأرقام إنجليزي (٣ على الأقل)',weak:'كلمة السر لازم ٨ حروف على الأقل',net:'مشكلة اتصال، حاول تاني'};
 function EM(c){return EMS[c]||'حصل خطأ، حاول تاني'}
 var STL={active:'مستعار الآن',reserved:'محجوز',returned:'تم الإرجاع',canceled:'ألغاه الطالب',rejected:'ألغته المكتبة'};
 function phone(p){if(!p)return '<span class="st">—</span>';var w=p.replace(/^0/,'20');return '<a class="ph" href="tel:'+esc(p)+'">'+esc(p)+'</a> <a class="st" target="_blank" rel="noopener" href="https://wa.me/'+esc(w)+'">واتساب</a>'}
@@ -178,6 +179,20 @@ function renderBooks(){
   if(!a.length)h='<tr><td class="st">لا توجد بيانات استعارة بعد.</td></tr>';
   setView('أكثر الكتب استعارة (من الاستعارات الحالية والسجل).',h);
 }
+function renderSet(){
+  setView('تغيير اسم المستخدم وكلمة سر لوحة التحكم. كلمة السر ٨ حروف على الأقل.','<tr><td style="border:0"><div style="max-width:360px"><label class="st">اسم المستخدم الجديد</label><input class="sn" id="nu" type="text" dir="ltr" autocomplete="off" value="admin"><label class="st">كلمة السر الجديدة</label><input class="sn" id="np" type="password" autocomplete="new-password"><button class="sm" id="np-go" onclick="savePass()">حفظ</button></div></td></tr>');
+}
+function savePass(){
+  var nu=document.getElementById('nu').value.trim(),np=document.getElementById('np').value;
+  if(nu.length<3){say(EM('user'),1);return}
+  if(np.length<8){say(EM('weak'),1);return}
+  bConfirm('تغيير بيانات الدخول؟ هتحتاج الجديدة في المرة الجاية.',function(){
+    api(merge({action:'adminSetPass',nu:nu,np:np},auth()),function(d){
+      if(!d.ok){say(EM(d.error),1);if(d.error==='auth')badAuth();return}
+      setCreds(nu,np);say('تم تغيير بيانات الدخول');document.getElementById('np').value='';
+    });
+  });
+}
 function renderQ(){
   if(!QD){setView('أكثر الأسئلة اللي الطلاب سألوها للشات.','<tr><td class="st"><span class="spin"></span> جاري التحميل...</td></tr>');return}
   var mx=1;QD.questions.forEach(function(x){if(x.n>mx)mx=x.n});
@@ -213,14 +228,14 @@ function renderStu(){
   document.getElementById('hint').textContent='كل الحسابات المسجلة. لو الطالب ماوصلهوش كود التفعيل (يتشيك على Spam) تقدر تفعّل حسابه من هنا، وتعدّل اسمه أو موبايله.';
   document.getElementById('tbl').innerHTML=h;
 }
-var TABS=['ov','open','res','late','hist','bk','stu','q'];
+var TABS=['ov','open','res','late','hist','bk','stu','q','set'];
 function tab(t){
   CUR=t;TABS.forEach(function(x){document.getElementById('t-'+x).classList.toggle('on',x===t)});
   if(t==='stu'&&!STU){loadStu(renderStu);renderStu();return}
   if((t==='q'||t==='ov')&&!QD)loadQ();
   paint();
 }
-function paint(){if(!DATA)return;stats(DATA);var f={ov:renderOv,open:renderOpen,res:renderRes,late:renderLate,hist:renderHist,bk:renderBooks,stu:renderStu,q:renderQ}[CUR];f()}
+function paint(){if(!DATA)return;stats(DATA);var f={ov:renderOv,open:renderOpen,res:renderRes,late:renderLate,hist:renderHist,bk:renderBooks,stu:renderStu,q:renderQ,set:renderSet}[CUR];f()}
 var QEP='https://script.google.com/macros/s/AKfycbzhl5wFeBb3NqACm-AAhzIuZ_oRtcuAcXubagKz6o9Hg6qk3DZ7Azof__Z8HRvBe9cH/exec';
 function loadQ(){
   busy(1);

@@ -380,7 +380,25 @@ body.busy #bbox .go:after{content:"";display:inline-block;width:14px;height:14px
     <input id="a-email" type="email" placeholder="البريد الإلكتروني" autocomplete="username">
     <input id="a-pass" type="password" placeholder="كلمة السر" autocomplete="current-password">
     <button class="go" id="a-login">دخول</button>
+    <p style="text-align:center;margin-top:10px"><button class="lk" onclick="bForgot()">نسيت كلمة السر؟</button></p>
     <p style="text-align:center;margin-top:12px"><button class="lk" onclick="bShow('signup')">حساب جديد؟ سجّل هنا</button></p>
+  </div>
+  <div class="bview" id="bv-forgot">
+    <h3>استعادة كلمة السر</h3>
+    <p class="bst" style="margin-bottom:8px">اكتب إيميلك وهنبعتلك كود من ٦ أرقام.</p>
+    <div class="berr" id="f-err"></div>
+    <input id="f-email" type="email" placeholder="البريد الإلكتروني" autocomplete="username">
+    <button class="go" id="f-go">إرسال الكود</button>
+    <p style="text-align:center;margin-top:12px"><button class="lk" onclick="bShow('auth')">رجوع لتسجيل الدخول</button></p>
+  </div>
+  <div class="bview" id="bv-reset">
+    <h3>كلمة سر جديدة</h3>
+    <p class="bst" style="margin-bottom:8px">لو الإيميل مسجّل عندنا، وصله كود من ٦ أرقام (صالح ٣٠ دقيقة). راجع Spam لو ماوصلش.</p>
+    <div class="berr" id="r2-err"></div>
+    <input id="r2-code" type="text" inputmode="numeric" placeholder="الكود" autocomplete="one-time-code">
+    <input id="r2-pass" type="password" placeholder="كلمة السر الجديدة (٦ حروف على الأقل)" autocomplete="new-password">
+    <button class="go" id="r2-go">حفظ كلمة السر</button>
+    <p style="text-align:center;margin-top:12px"><button class="lk" onclick="bForgot()">إرسال كود جديد</button></p>
   </div>
   <div class="bview" id="bv-profile">
     <h3>أكمل بياناتك</h3>
@@ -510,9 +528,27 @@ function bMsg(c){
 }
 function bToast(t){var e=document.getElementById('btoast');e.textContent=t;e.style.display='block';clearTimeout(bToast.h);bToast.h=setTimeout(function(){e.style.display='none'},3500)}
 function bShow(v){
-  ['auth','signup','verify','mine','confirm','profile'].forEach(function(x){document.getElementById('bv-'+x).classList.toggle('on',x===v)});
+  ['auth','signup','verify','mine','confirm','profile','forgot','reset'].forEach(function(x){document.getElementById('bv-'+x).classList.toggle('on',x===v)});
   document.getElementById('bmodal').classList.add('open');
 }
+var fEmail='';
+function bForgot(){document.getElementById('f-err').textContent='';document.getElementById('f-email').value=document.getElementById('a-email').value||fEmail;bShow('forgot')}
+document.getElementById('f-go').onclick=function(){
+  var u=document.getElementById('f-email').value.trim();
+  document.getElementById('f-err').textContent='';
+  bapi({action:'forgot',u:u},function(d){
+    if(d.ok){fEmail=u.toLowerCase();document.getElementById('r2-err').textContent='';document.getElementById('r2-code').value='';document.getElementById('r2-pass').value='';bShow('reset')}
+    else document.getElementById('f-err').textContent=bMsg(d.error);
+  });
+};
+document.getElementById('r2-go').onclick=function(){
+  var c=document.getElementById('r2-code').value.trim(),p=document.getElementById('r2-pass').value;
+  document.getElementById('r2-err').textContent='';
+  bapi({action:'reset',u:fEmail,code:c,p:p},function(d){
+    if(d.ok){bShow('auth');document.getElementById('a-err').textContent='';document.getElementById('a-ok').textContent='تم تغيير كلمة السر، سجّل دخولك';document.getElementById('a-email').value=fEmail;document.getElementById('a-pass').value=''}
+    else document.getElementById('r2-err').textContent=d.error==='expired'?'انتهت صلاحية الكود، اطلب كود جديد':bMsg(d.error);
+  });
+};
 function bClose(){document.getElementById('bmodal').classList.remove('open')}
 function bAcct(){
   var a=document.getElementById('acct');
