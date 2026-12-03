@@ -12,50 +12,18 @@
   td{padding:10px;border-bottom:1px solid #e5eae8;font-size:14px}
   td.n{text-align:center;width:50px;font-weight:bold}
   .foot{color:#7a8a85;font-size:12px;margin-top:14px}
-  #gate{max-width:340px;margin:60px auto;background:#fff;border-radius:10px;padding:24px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
-  #gate h2{margin-top:0}
-  #gate input{width:100%;box-sizing:border-box;padding:10px;font-size:15px;border:1px solid #cfd8d5;border-radius:8px;margin-bottom:10px;font-family:inherit}
-  #gate button{width:100%;padding:10px;font-size:15px;background:#0c6b57;color:#fff;border:0;border-radius:8px;cursor:pointer;font-family:inherit}
-  #gate .err{color:#b3261e;font-size:13px;min-height:18px;margin-bottom:8px}
-  #content{display:none}
-  #out{background:none;border:0;color:#7a8a85;font-size:12px;cursor:pointer;margin-top:10px;text-decoration:underline;font-family:inherit}
 </style>
 </head>
 <body>
-<div id="gate">
-  <h2>أسئلة شات المكتبة</h2>
-  <div class="err" id="err"></div>
-  <input id="u" type="text" placeholder="اسم المستخدم" value="admin" autocomplete="username">
-  <input id="p" type="password" placeholder="كلمة السر" autocomplete="current-password">
-  <button id="go">دخول</button>
-</div>
-<div id="content">
-  <h2>أسئلة شات المكتبة — الأكثر سؤالًا</h2>
-  <p style="font-size:15px">إجمالي الأسئلة: <b id="total">…</b></p>
-  <table id="tbl"></table>
-  <p class="foot">مكتبة كلية طب الأسنان – جامعة المنوفية</p>
-  <button id="out">تسجيل الخروج</button>
-</div>
+<h2>أسئلة شات المكتبة — الأكثر سؤالًا</h2>
+<p style="font-size:15px">إجمالي الأسئلة: <b id="total">…</b></p>
+<table id="tbl"></table>
+<p class="foot">مكتبة كلية طب الأسنان – جامعة المنوفية</p>
 <script>
 var EP='https://script.google.com/macros/s/AKfycbzhl5wFeBb3NqACm-AAhzIuZ_oRtcuAcXubagKz6o9Hg6qk3DZ7Azof__Z8HRvBe9cH/exec';
-var KU='libstats_u', KP='libstats_p', timer=null;
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
-function getCreds(){try{return [localStorage.getItem(KU)||'', localStorage.getItem(KP)||'']}catch(e){return ['','']}}
-function setCreds(u,p){try{localStorage.setItem(KU,u);localStorage.setItem(KP,p)}catch(e){}}
-function clearCreds(){try{localStorage.removeItem(KU);localStorage.removeItem(KP)}catch(e){}}
-function showGate(msg){
-  document.getElementById('content').style.display='none';
-  document.getElementById('gate').style.display='block';
-  document.getElementById('err').textContent=msg||'';
-  if(timer){clearInterval(timer);timer=null}
-}
-function showContent(){
-  document.getElementById('gate').style.display='none';
-  document.getElementById('content').style.display='block';
-  if(!timer){timer=setInterval(loadStats,30000)}
-}
 function renderStats(d){
-  if(!d||typeof d.total==='undefined'){badCreds();return}
+  if(!d||typeof d.total==='undefined'){return}
   document.getElementById('total').textContent=d.total;
   var h='';
   for(var i=0;i<d.questions.length;i++){
@@ -63,28 +31,16 @@ function renderStats(d){
   }
   if(!d.questions.length){h='<tr><td>لا توجد أسئلة بعد.</td><td class="n"></td></tr>'}
   document.getElementById('tbl').innerHTML=h;
-  showContent();
 }
-function badCreds(){clearCreds();showGate('بيانات الدخول غير صحيحة')}
 function loadStats(){
-  var c=getCreds();
-  if(!c[0]||!c[1]){showGate('');return}
   var s=document.createElement('script');
-  s.src=EP+'?u='+encodeURIComponent(c[0])+'&p='+encodeURIComponent(c[1])+'&format=json&callback=renderStats&_='+Date.now();
+  s.src=EP+'?format=json&callback=renderStats&_='+Date.now();
   s.onload=function(){s.remove()};
-  s.onerror=function(){s.remove();badCreds()};
+  s.onerror=function(){s.remove()};
   document.body.appendChild(s);
 }
-document.getElementById('go').onclick=function(){
-  var u=document.getElementById('u').value.trim(), p=document.getElementById('p').value;
-  if(!u||!p)return;
-  setCreds(u,p);loadStats();
-};
-document.getElementById('p').addEventListener('keydown',function(e){
-  if(e.key==='Enter'){document.getElementById('go').click()}
-});
-document.getElementById('out').onclick=function(){clearCreds();showGate('')};
 loadStats();
+setInterval(loadStats,30000);
 </script>
 </body>
 </html>
