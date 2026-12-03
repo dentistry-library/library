@@ -73,6 +73,29 @@ footer{background:var(--teal-d); color:#dcebe8; text-align:center; padding:20px 
 #chatIn{flex:1; border:1px solid var(--line); border-radius:10px; padding:9px 12px; font-size:14.5px; font-family:inherit}
 #chatSend{background:var(--teal); color:#fff; border:none; border-radius:10px; padding:0 18px; font-size:15px; cursor:pointer; font-family:inherit}
 .typing{color:var(--muted); font-size:13px; padding:2px 6px}
+
+/* borrowing */
+.acct{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:14px; font-size:14px}
+.acct button{background:#fff; color:var(--teal-d); border:none; border-radius:999px; padding:6px 16px; cursor:pointer; font-family:inherit; font-size:14px}
+.acct button.ghost{background:rgba(255,255,255,.16); color:#fff; border:1px solid rgba(255,255,255,.35)}
+.acct .who{opacity:.95}
+.bbtn{background:var(--teal); color:#fff; border:none; border-radius:8px; padding:3px 10px; font-size:12.5px; cursor:pointer; font-family:inherit; white-space:nowrap}
+.bbtn:hover{background:var(--teal-d)}
+#bmodal{display:none; position:fixed; inset:0; z-index:90; background:rgba(0,0,0,.45); align-items:flex-start; justify-content:center; overflow-y:auto; padding:30px 12px}
+#bmodal.open{display:flex}
+#bbox{background:#fff; border-radius:14px; width:min(440px,100%); padding:20px; position:relative}
+#bbox h3{color:var(--teal-d); font-size:18px; margin-bottom:10px}
+#bbox input{width:100%; padding:10px; font-size:15px; border:1px solid var(--line); border-radius:8px; margin-bottom:10px; font-family:inherit}
+#bbox .go{width:100%; padding:11px; font-size:15px; background:var(--teal); color:#fff; border:0; border-radius:8px; cursor:pointer; font-family:inherit}
+#bbox .lk{background:none; border:0; color:var(--teal); text-decoration:underline; cursor:pointer; font-family:inherit; font-size:14px; padding:0}
+#bclose{position:absolute; top:8px; inset-inline-end:12px; background:none; border:0; font-size:24px; cursor:pointer; color:var(--muted)}
+.berr{color:#b3261e; font-size:13px; min-height:18px; margin-bottom:6px}
+.bok{color:var(--teal-d); font-size:13px; min-height:18px; margin-bottom:6px}
+.bview{display:none}.bview.on{display:block}
+#bmine{width:100%; border-collapse:collapse; font-size:14px}
+#bmine td{padding:8px 4px; border-bottom:1px solid var(--line); vertical-align:top}
+.bst{font-size:12px; color:var(--muted)}
+#btoast{position:fixed; bottom:20px; left:50%; transform:translateX(-50%); background:var(--teal-d); color:#fff; padding:10px 18px; border-radius:10px; z-index:99; display:none; font-size:14px; max-width:90vw}
 @media (max-width:520px){
   header.hero h1{font-size:21px}
 }
@@ -89,6 +112,7 @@ footer{background:var(--teal-d); color:#dcebe8; text-align:center; padding:20px 
       <span>🕘 السبت إلى الخميس: 9 ص – 2:30 م</span>
       <span>📚 اطلاع وبحث واستعارة</span>
     </div>
+    <div class="acct" id="acct"></div>
   </div>
 </header>
 
@@ -144,9 +168,9 @@ footer{background:var(--teal-d); color:#dcebe8; text-align:center; padding:20px 
         <b>🌐 بنك المعرفة المصري (EKB)</b>
         <small>منصة إلكترونية توفر كتبًا ومقالات ودوريات وقواعد معلومات. التسجيل يكون بالإيميل الأكاديمي.</small>
       </a>
-      <a class="linkbox" href="borrow.html">
+      <a class="linkbox" href="#catalog" onclick="return borrowEntry()">
         <b>📚 استعارة الكتب</b>
-        <small>سجّل حسابك بإيميلك واطلب استعارة كتاب من المكتبة، وتابع حالة طلبك من نفس الصفحة.</small>
+        <small>سجّل حسابك بإيميلك، تصفّح الفهارس واضغط «استعارة» على الكتاب المطلوب، وتابع مواعيد التسليم.</small>
       </a>
     </div>
     <div class="qrs">
@@ -182,6 +206,41 @@ footer{background:var(--teal-d); color:#dcebe8; text-align:center; padding:20px 
   مكتبة كلية طب الأسنان – جامعة المنوفية · الدور الثالث · مواعيد العمل: السبت إلى الخميس 9 ص – 2:30 م
 </footer>
 
+
+<div id="bmodal"><div id="bbox">
+  <button id="bclose" onclick="bClose()" aria-label="إغلاق">×</button>
+  <div class="bview" id="bv-auth">
+    <h3>تسجيل الدخول</h3>
+    <div class="berr" id="a-err"></div><div class="bok" id="a-ok"></div>
+    <input id="a-email" type="email" placeholder="البريد الإلكتروني" autocomplete="username">
+    <input id="a-pass" type="password" placeholder="كلمة السر" autocomplete="current-password">
+    <button class="go" id="a-login">دخول</button>
+    <p style="text-align:center;margin-top:12px"><button class="lk" onclick="bShow('signup')">حساب جديد؟ سجّل هنا</button></p>
+  </div>
+  <div class="bview" id="bv-signup">
+    <h3>حساب جديد</h3>
+    <div class="berr" id="s-err"></div>
+    <input id="s-email" type="email" placeholder="البريد الإلكتروني" autocomplete="username">
+    <input id="s-pass" type="password" placeholder="كلمة السر (٦ حروف على الأقل)" autocomplete="new-password">
+    <button class="go" id="s-go">إنشاء الحساب</button>
+    <p style="text-align:center;margin-top:12px"><button class="lk" onclick="bShow('auth')">عندي حساب بالفعل</button></p>
+  </div>
+  <div class="bview" id="bv-verify">
+    <h3>كود التفعيل</h3>
+    <p style="font-size:14px;margin-bottom:8px">أرسلنا كودًا من ٦ أرقام إلى بريدك (صالح ٣٠ دقيقة). لو لم يصل، راجع Spam.</p>
+    <div class="berr" id="v-err"></div>
+    <input id="v-code" type="text" inputmode="numeric" placeholder="كود التفعيل" autocomplete="one-time-code">
+    <button class="go" id="v-go">تفعيل</button>
+  </div>
+  <div class="bview" id="bv-mine">
+    <h3>طلباتي واستعاراتي</h3>
+    <div class="bst" id="app-who" style="margin-bottom:8px"></div>
+    <div class="berr" id="r-err"></div><div class="bok" id="r-ok"></div>
+    <table id="bmine"></table>
+    <p style="text-align:center;margin-top:12px"><button class="lk" onclick="bClose()">متابعة تصفح الكتب</button></p>
+  </div>
+</div></div>
+<div id="btoast"></div>
 <button id="chatBtn" onclick="toggleChat()">💬 اسأل المكتبة</button>
 <div id="chatPanel" role="dialog" aria-label="مساعد المكتبة">
   <div id="chatHead">
@@ -218,8 +277,8 @@ function renderCatalog(){
       let items=s.print;
       if(q) items=items.filter(b=>nrm(b.title).includes(q)||nrm(s.ar).includes(q));
       if(!items.length) continue;
-      rows='<table class="books"><tr><th>#</th><th>اسم الكتاب</th><th>سنة النشر</th><th>ISBN</th></tr>'+
-        items.map((b,i)=>`<tr><td>${i+1}</td><td class="t">${esc(b.title)}</td><td>${b.year||'—'}</td><td class="t">${b.isbn||'—'}</td></tr>`).join('')+'</table>';
+      rows='<table class="books"><tr><th>#</th><th>اسم الكتاب</th><th>سنة النشر</th><th>ISBN</th><th></th></tr>'+
+        items.map((b,i)=>`<tr><td>${i+1}</td><td class="t">${esc(b.title)}</td><td>${b.year||'—'}</td><td class="t">${b.isbn||'—'}</td><td><button class="bbtn" onclick="bReq(${SECS.indexOf(s)},${s.print.indexOf(b)})">استعارة</button></td></tr>`).join('')+'</table>';
     }else{
       let items=s.ebooks;
       if(q) items=items.filter(t=>nrm(t).includes(q)||nrm(s.ar).includes(q));
@@ -233,6 +292,106 @@ function renderCatalog(){
   box.innerHTML=html||'<p style="color:var(--muted)">لا توجد نتائج مطابقة للبحث.</p>';
 }
 function filterCatalog(){renderCatalog()}
+
+
+/* ---------- borrowing ---------- */
+var BEP='https://script.google.com/macros/s/AKfycbzcai9GtIJzLkIHyyNTd3zoTd6_hx9sRJHfm34vs8yp2QQ5H7XDS2yhQwu6i0izhHgdyw/exec';
+var BKT='borrow_token', BKE='borrow_email', bcn=0, pendEmail='', afterLogin=null;
+function bapi(params, done){
+  var name='bcb'+(++bcn);
+  window[name]=function(d){ try{delete window[name]}catch(e){window[name]=null} done(d); };
+  params.callback=name;
+  var q=Object.keys(params).map(function(k){return k+'='+encodeURIComponent(params[k])}).join('&');
+  var sc=document.createElement('script');
+  sc.src=BEP+'?'+q+'&_='+Date.now();
+  sc.onload=function(){sc.remove()};
+  sc.onerror=function(){sc.remove();done({ok:false,error:'net'})};
+  document.body.appendChild(sc);
+}
+function bTok(){try{return localStorage.getItem(BKT)||''}catch(e){return ''}}
+function bEmail(){try{return localStorage.getItem(BKE)||''}catch(e){return ''}}
+function bSave(t,e){try{localStorage.setItem(BKT,t);localStorage.setItem(BKE,e)}catch(x){}}
+function bClear(){try{localStorage.removeItem(BKT);localStorage.removeItem(BKE)}catch(x){}}
+function bMsg(c){
+  return {email:'الإيميل غير صحيح', pw:'كلمة السر لازم ٦ حروف على الأقل', exists:'هذا الإيميل مسجل بالفعل، سجّل دخولك',
+    code:'الكود غير صحيح', expired:'انتهت صلاحية الكود، سجّل من جديد', auth:'بيانات الدخول غير صحيحة',
+    unverified:'الحساب غير مفعّل، فعّله بالكود أولًا', book:'اسم الكتاب مطلوب', net:'مشكلة اتصال، حاول مرة أخرى',
+    server:'خطأ في الخادم، حاول مرة أخرى'}[c]||'حدث خطأ، حاول مرة أخرى';
+}
+function bToast(t){var e=document.getElementById('btoast');e.textContent=t;e.style.display='block';clearTimeout(bToast.h);bToast.h=setTimeout(function(){e.style.display='none'},3500)}
+function bShow(v){
+  ['auth','signup','verify','mine'].forEach(function(x){document.getElementById('bv-'+x).classList.toggle('on',x===v)});
+  document.getElementById('bmodal').classList.add('open');
+}
+function bClose(){document.getElementById('bmodal').classList.remove('open')}
+function bAcct(){
+  var a=document.getElementById('acct');
+  if(bTok()){
+    a.innerHTML='<span class="who">👤 '+esc(bEmail())+'</span><button onclick="bMine()">طلباتي</button><button class="ghost" onclick="bOut()">خروج</button>';
+  }else{
+    a.innerHTML='<button onclick="bShow(\'auth\')">تسجيل الدخول</button><button class="ghost" onclick="bShow(\'signup\')">حساب جديد</button>';
+  }
+}
+function bOut(){bClear();bAcct();bToast('تم تسجيل الخروج')}
+function borrowEntry(){ if(bTok()) bMine(); else bShow('auth'); return false; }
+function bStLabel(s){return {pending:'قيد المراجعة',active:'مستعار',returned:'تم الإرجاع',rejected:'مرفوض',canceled:'ملغي'}[s]||s}
+function bMine(){
+  document.getElementById('app-who').textContent='مسجل: '+bEmail();
+  document.getElementById('r-err').textContent='';document.getElementById('r-ok').textContent='';
+  bShow('mine'); bLoad();
+}
+function bLoad(){
+  bapi({action:'myloans',t:bTok()},function(d){
+    if(!d.ok){ if(d.error==='auth'){bClear();bAcct();bShow('auth')} return; }
+    var h='';
+    for(var i=0;i<d.loans.length;i++){
+      var L=d.loans[i];
+      h+='<tr><td>'+esc(String(L.book))+'<br><span class="bst">'+bStLabel(L.status)+(L.due?' · موعد الإرجاع: '+esc(String(L.due)):'')+'</span></td>'
+       +(L.status==='pending'?'<td style="width:50px"><button class="lk" data-id="'+esc(String(L.id))+'" onclick="bCancel(this.dataset.id)">إلغاء</button></td>':'<td></td>')+'</tr>';
+    }
+    if(!d.loans.length) h='<tr><td class="bst">لا توجد طلبات بعد.</td></tr>';
+    document.getElementById('bmine').innerHTML=h;
+  });
+}
+function bCancel(id){bapi({action:'cancel',t:bTok(),id:id},function(){bLoad()})}
+function bRequest(title){
+  if(!bTok()){ afterLogin=title; bShow('auth'); return; }
+  bapi({action:'request',t:bTok(),book:title},function(d){
+    if(d.ok) bToast('تم إرسال طلب الاستعارة، سيصلك إيميل عند الموافقة');
+    else if(d.error==='auth'){ bClear(); bAcct(); afterLogin=title; bShow('auth'); }
+    else bToast(bMsg(d.error));
+  });
+}
+function bReq(i,j){bRequest(SECS[i].print[j].title)}
+document.getElementById('bmodal').addEventListener('click',function(e){if(e.target===this)bClose()});
+document.getElementById('s-go').onclick=function(){
+  var u=document.getElementById('s-email').value.trim(), p=document.getElementById('s-pass').value;
+  document.getElementById('s-err').textContent='';
+  bapi({action:'signup',u:u,p:p},function(d){
+    if(d.ok){ pendEmail=u.toLowerCase(); bShow('verify'); }
+    else document.getElementById('s-err').textContent=bMsg(d.error);
+  });
+};
+document.getElementById('v-go').onclick=function(){
+  var c=document.getElementById('v-code').value.trim();
+  bapi({action:'verify',u:pendEmail,code:c},function(d){
+    if(d.ok){ bShow('auth'); document.getElementById('a-ok').textContent='تم تفعيل حسابك، سجّل دخولك'; document.getElementById('a-email').value=pendEmail; }
+    else document.getElementById('v-err').textContent=bMsg(d.error);
+  });
+};
+document.getElementById('a-login').onclick=function(){
+  var u=document.getElementById('a-email').value.trim(), p=document.getElementById('a-pass').value;
+  document.getElementById('a-err').textContent='';document.getElementById('a-ok').textContent='';
+  bapi({action:'login',u:u,p:p},function(d){
+    if(d.ok && d.token){
+      bSave(d.token,u.toLowerCase()); bAcct(); bClose();
+      if(afterLogin){var t=afterLogin;afterLogin=null;bRequest(t)}else bToast('تم تسجيل الدخول');
+    }
+    else if(d.error==='unverified'){ pendEmail=u.toLowerCase(); bShow('verify'); }
+    else document.getElementById('a-err').textContent=bMsg(d.error);
+  });
+};
+bAcct();
 
 /* ---------- chatbot ---------- */
 function nrm(s){
