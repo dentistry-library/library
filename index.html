@@ -75,6 +75,36 @@ footer{background:var(--teal-d); color:#dcebe8; text-align:center; padding:20px 
 #chatSend{background:var(--teal); color:#fff; border:none; border-radius:10px; padding:0 18px; font-size:15px; cursor:pointer; font-family:inherit}
 .typing{color:var(--muted); font-size:13px; padding:2px 6px}
 
+
+/* guide */
+.gnav{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 1px 6px rgba(0,0,0,.05)}
+.gnav .wrap{display:flex;gap:6px;overflow-x:auto;padding:8px 12px;white-space:nowrap;-webkit-overflow-scrolling:touch}
+.gnav a{color:var(--teal-d);text-decoration:none;font-size:14px;padding:6px 12px;border-radius:999px;background:var(--teal-l);flex:0 0 auto}
+.gnav a:hover{background:var(--teal);color:#fff}
+section[id^=g-]{padding:26px 0;scroll-margin-top:52px}
+.intro{display:grid;grid-template-columns:1.2fr 1fr;gap:20px;align-items:start;margin-bottom:18px}
+.intro p{margin-bottom:10px;line-height:1.9}
+.hall,.orgimg,.rdimg{width:100%;height:auto;border-radius:12px;display:block}
+.cards.two{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.card ul,.card ol{padding-inline-start:20px;margin-top:6px}.card li{margin-bottom:4px;line-height:1.7}
+.card.dept .en{color:var(--muted);font-size:13px;margin-bottom:6px}
+figure.org{max-width:460px;margin:18px auto 0;text-align:center}figure.org figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+.datarow{display:grid;grid-template-columns:1.6fr 1fr;gap:20px;align-items:start}
+.rdimg{max-height:520px;object-fit:cover}
+table.gt{width:100%;border-collapse:collapse;font-size:14.5px;background:#fff}
+table.gt th,table.gt td{border:1px solid var(--line);padding:9px 10px;text-align:start;vertical-align:top}
+table.gt.kv th{background:var(--teal-l);width:34%;color:var(--teal-d)}
+table.gt td.n{text-align:center;font-weight:600}
+details.art{background:#fff;border:1px solid var(--line);border-radius:10px;margin:8px 0}
+details.art summary{cursor:pointer;padding:12px 14px;font-weight:600;color:var(--teal-d)}
+details.art .ab{padding:0 14px 12px;line-height:1.9}
+details.art .ab p{margin-bottom:8px}
+.contact .ic{width:26px;height:26px;vertical-align:middle;margin-inline-end:6px}
+.contact .qrc{width:120px;height:auto;margin-top:8px;display:block}
+.contact a{word-break:break-all}
+@media (max-width:760px){.intro,.datarow{grid-template-columns:1fr}.rdimg{max-height:360px}table.gt{font-size:13.5px}}
+.logos{display:flex;gap:12px;align-items:center;margin-bottom:10px}.logos img{height:64px;width:auto;background:#fff;border-radius:50%;padding:3px}
+
 /* borrowing */
 .acct{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:14px; font-size:14px}
 .acct button{background:#fff; color:var(--teal-d); border:none; border-radius:999px; padding:6px 16px; cursor:pointer; font-family:inherit; font-size:14px}
@@ -115,11 +145,12 @@ footer{background:var(--teal-d); color:#dcebe8; text-align:center; padding:20px 
 
 <header class="hero">
   <div class="wrap">
+    <div class="logos"><img src="g-logo-faculty.webp" width="68" height="64" alt="شعار كلية طب الأسنان"><img src="g-logo-univ.webp" width="70" height="64" alt="شعار جامعة المنوفية"></div>
     <h1>مكتبة كلية طب الأسنان – جامعة المنوفية</h1>
     <p class="sub">نسعى إلى دعم التعليم والبحث العلمي وتيسير الوصول إلى مصادر المعرفة.</p>
     <div class="quick">
       <span>📍 الدور الثالث – مبنى الكلية</span>
-      <span>🕘 السبت إلى الخميس: 9 ص – 2:30 م</span>
+      <span>🕘 يوميًا ما عدا الجمعة والسبت: 9 ص – 2:30 م</span>
       <span>📚 اطلاع وبحث واستعارة</span>
     </div>
     <div class="acct" id="acct"></div>
@@ -165,6 +196,66 @@ footer{background:var(--teal-d); color:#dcebe8; text-align:center; padding:20px 
     </div>
   </div>
 </section>
+
+
+<nav class="gnav" aria-label="أقسام دليل المكتبة"><div class="wrap">
+<a href="#g-about">عن المكتبة</a><a href="#g-vision">الرؤية والرسالة</a><a href="#g-services">الخدمات</a><a href="#g-rules">القواعد</a><a href="#g-data">البيانات الأساسية</a><a href="#g-depts">الأقسام</a><a href="#g-reg">لائحة الإعارة</a><a href="#g-contact">التواصل</a><a href="#catalog">الفهارس</a>
+</div></nav>
+
+<section id="g-about"><div class="wrap">
+<h2 class="sec">دليل مكتبة كلية طب الأسنان 2026/2027</h2>
+<div class="intro"><div>
+<h3>مقدمة</h3><p>تُعد مكتبة كلية طب الأسنان بجامعة المنوفية إحدى الوحدات الداعمة للعملية التعليمية والبحثية بالكلية حيث تعمل على إتاحة مصادر المعلومات المناسبة للطلاب وأعضاء هيئة التدريس والهيئة المعاونة والباحثين والعاملين بالكلية وتقديم الخدمات المكتبية والمعلوماتية التي تساعد على التعلم والبحث العلمي وخدمة المجتمع.</p><p>وانطلاقاً من أهمية المكتبة في تحقيق أهداف الكلية التعلمية والبحثية يأتي إعداد هذا الدليل للتعريف بالمكتبة ومقتنياتها من مصادر المعلومات المطبوعة والإلكترونية والتعريف بالخدمات التي تقدمها وطرق الاستفادة منها بما يسهم في تيسير وصول المستفيدين إلى مصادر المعلومات التي تلبى احتياجاتهم العلمية والبحثية.</p><p class="bst">آملين من الله أن يحقق الهدف المرجـو منـه والله ولى التوفيق......</p>
+</div><img class="hall" src="g-hall.webp" width="900" height="703" alt="قاعة الاطلاع بمكتبة الكلية" loading="lazy" decoding="async"></div>
+<div class="cards">
+<div class="card"><h3>نبذة عن المكتبة</h3><ul><li>تم إنشاء مكتبة الكلية مع إنشاء مبنى كلية طب الأسنان في عام 2021/2022</li><li>وتقع المكتبة بالدور الثالث بمبنى الكلية وفقاً لموقعها الحالي.</li><li>وتسعى المكتبة إلى توفير بيئة علمية ملائمة للقراءة والاطلاع والبحث مع تنظيم مصادر المعلومات وإتاحتها للمستفيدين وفق النظم والقواعد المعمول بها بما يسهم فى دعم العملية التعليمية والبحث العلمي وخدمة المجتمع.</li></ul></div>
+<div class="card"><h3>الفئات المستفيدة من المكتبة</h3><ul><li>طلاب مرحلة البكالوريوس.</li><li>طلاب الدراسات العليا.</li><li>أعضاء هيئة التدريس.</li><li>الهيئة المعاونة.</li><li>الباحثون.</li><li>المستفيدون وفق اللوائح والقواعد المنظمة للعمل بالمكتبة.</li></ul></div>
+<div class="card"><h3>مصادر المعلومات ومقتنيات المكتبة</h3><p>تضم المكتبة مصادر معلومات متنوعة ويُراعى في تنظيمها وتصنيفها ما يساعد على سهولة الوصول إليها ومن أبرزها:</p><ul><li>الكتب العربية.</li><li>الكتب الأجنبية.</li><li>المراجع.</li><li>الدوريات العلمية، وفق المتاح.</li><li>الرسائل العلمية، وفق المتاح.</li><li>المصادر الإلكترونية وقواعد البيانات المتاحة من خلال الجامعة.</li><li>مطبوعات الجامعة والمواد العلمية الأخرى المتاحة بالمكتبة.</li></ul></div>
+</div></div></section>
+
+<section id="g-vision"><div class="wrap">
+<h2 class="sec">رؤية ورسالة وأهداف المكتبة</h2>
+<div class="cards two"><div class="card"><h3>رؤية المكتبة:</h3><p>تحقيق الريادة والتميز في تقديم خدمات المعلومات ومصادر المعرفة للمستفيدين بما يدعم أهداف كلية طب الأسنان التعليمية والبحثية والمجتمعية، ويسهم في بناء بيئة معرفية متطورة.</p></div><div class="card"><h3>رسالة المكتبة:</h3><p>دعم العملية التعليمية والبحث العلمي من خلال إتاحة مصادر المعلومات التقليدية والإلكترونية وتقديم خدمات مكتبية ومعلوماتية فعالة للطلاب وأعضاء هيئة التدريس والهيئة المعاونة والباحثين، بما يواكب التطورات الحديثة في مجال خدمات المكتبات.</p></div></div>
+<div class="card"><h3>أهداف المكتبة:</h3><ul><li>دعم العملية التعليمية والتعلم الذاتي.</li><li>توفير مصادر المعلومات المتخصصة في مجال طب الأسنان والعلوم المرتبطة به.</li><li>مساندة البحث العلمي وتيسير الوصول إلى مصادر المعلومات المناسبة.</li><li>تنظيم مقتنيات المكتبة بما ييسر استرجاعها والاستفادة منها.</li><li>تعريف المستفيدين بطرق البحث في مصادر المعلومات وقواعد البيانات الإلكترونية.</li><li>تقديم خدمات معلوماتية وإرشادية تساعد المستفيدين على الوصول إلى المعلومات.</li><li>المساهمة في نشر ثقافة استخدام المصادر الإلكترونية والتعلم المستمر.</li><li>العمل على تطوير خدمات المكتبة بما يتفق مع احتياجات المستفيدين.</li></ul></div>
+<figure class="org"><img class="orgimg" src="g-org.webp" width="800" height="875" alt="الهيكل التنظيمي لمكتبة كلية طب الأسنان" loading="lazy" decoding="async"><figcaption>الهيكل التنظيمي لمكتبة كلية طب الأسنان</figcaption></figure>
+</div></section>
+
+<section id="g-services"><div class="wrap">
+<h2 class="sec">الخدمات وطريقة الاستفادة</h2>
+<div class="cards">
+<div class="card"><h3>خدمات المكتبة:</h3><ul><li>خدمة الاطلاع الداخلي.</li><li>الإرشاد والتوجيه للمستفيدين.</li><li>المساعدة في البحث عن مصادر المعلومات.</li><li>الخدمات المرجعية والرد على الاستفسارات.</li><li>التعريف بطرق البحث في الفهارس وقواعد البيانات الإلكترونية.</li><li>الإرشاد إلى بنك المعرفة المصري والمصادر الإلكترونية المتاحة من خلال الجامعة.</li><li>خدمات التصوير والطباعة، وفق الإمكانات واللوائح.</li><li>تحديث وتنظيم بيانات ومقتنيات المكتبة.</li><li>إتاحة الخدمات الإلكترونية التي توفرها الجامعة للمستفيدين.</li></ul></div>
+<div class="card"><h3>كيفية الاستفادة من المكتبة:</h3><ul><li>التوجه إلى أخصائي المكتبة عند الحاجة إلى المساعدة في البحث.</li><li>تحديد موضوع البحث أو عنوان الكتاب أو اسم المؤلف قدر الإمكان.</li><li>استخدام الفهرس أو قواعد البيانات المتاحة للوصول إلى المصادر المناسبة.</li><li>الالتزام بتعليمات استخدام قاعات الاطلاع والمحافظة على مقتنيات المكتبة.</li><li>إعادة المواد المستعارة في المواعيد المحددة وفق اللوائح المعمول بها.</li></ul></div>
+<div class="card" id="g-rules"><h3>قواعد وضوابط استخدام المكتبة:</h3><ul><li>المحافظة على الهدوء والنظام داخل قاعات المكتبة.</li><li>المحافظة على الكتب والمراجع والأجهزة والتجهيزات.</li><li>عدم العبث بمقتنيات المكتبة أو إتلافها.</li><li>الالتزام بتعليمات العاملين بالمكتبة.</li><li>الالتزام بمواعيد العمل وقواعد الإعارة والاطلاع المعمول بها.</li><li>إعادة المواد المستعارة في الموعد المحدد.</li><li>عدم استخدام الأجهزة أو خدمات المكتبة بما يخالف لوائح الجامعة.</li></ul></div>
+</div>
+<div class="cards two"><div class="card"><h3>الأنشطة والتدريب</h3><p>تعمل المكتبة على دعم مهارات المستفيدين في استخدام مصادر المعلومات، ومن الأنشطة التي يمكن توثيقها ضمن ملف المكتبة ورش العمل والتدريب على استخدام بنك المعرفة المصري وقواعد البيانات، والتعريف بخدمات المكتبة والمصادر الإلكترونية والأنشطة الثقافية والعلمية التي تنظمها الكلية أو المكتبة.</p></div><div class="card"><h3>التطوير والتحسين المستمر</h3><p>تحرص المكتبة على متابعة احتياجات المستفيدين وتطوير خدماتها ومقتنياتها، والاستفادة من التكنولوجيا والتحول الرقمي في تقديم خدمات المعلومات، مع تحديث البيانات والإرشادات واللوحات التعريفية بصورة دورية.</p></div></div>
+</div></section>
+
+<section id="g-data"><div class="wrap">
+<h2 class="sec">البيانات الأساسية للمكتبة</h2>
+<div class="datarow"><div class="tw"><table class="gt kv"><tr><th>اسم المكتبة</th><td>مكتبة كلية طب الأسنان</td></tr><tr><th>الكلية</th><td>كلية طب الأسنان</td></tr><tr><th>الجامعة</th><td>جامعة المنوفية</td></tr><tr><th>موقع المكتبة</th><td>الدور الثالث من مبنى الكلية</td></tr><tr><th>مواعيد العمل</th><td>9.30 ص إلى 2.30 م يومياً ماعدا يومي الجمعة والسبت</td></tr><tr><th>عدد العاملين</th><td>(2) عاملين</td></tr><tr><th>عدد المقاعد</th><td>(50) مقعد</td></tr><tr><th>عدد أجهزة الحاسب</th><td>(2) جهاز حاسب آلي</td></tr><tr><th>الهاتف</th><td><a dir="ltr" href="tel:+201007063180">01007063180</a> &amp; <a dir="ltr" href="tel:+201016724479">01016724479</a></td></tr><tr><th>البريد الإلكتروني</th><td><a href="mailto:doaa.libdent@dent.menofia.edu.eg">doaa.libdent@dent.menofia.edu.eg</a> / <a href="mailto:doaaelzayat33@gmail.com">doaaelzayat33@gmail.com</a></td></tr></table></div><img class="rdimg" src="g-reading.webp" width="800" height="1063" alt="طلاب في قاعة الاطلاع" loading="lazy" decoding="async"></div>
+</div></section>
+
+<section id="g-depts"><div class="wrap">
+<h2 class="sec">أقسام وتخصصات المكتبة</h2>
+<div class="cards two"><div class="card dept"><h3>اولا: قسم علوم طب الأسنان الأساسية والاكلينيكية</h3><p class="en" dir="ltr">(Basic and Clinical Dental Sciences)</p><p class="bst">ويشمل التخصصات الأتية:</p><ul><li>بيولوجيا الفم والأسنان (Oral Biology)</li><li>أمراض الفم (Oral Pathology)</li><li>طب الفم والتشخيص (Oral Medicine and Diagnosis)</li><li>أشعة الفم والوجه والفكين (Oral and Maxillofacial Radiology)</li><li>علاج اللثة والأنسجة المحيطة بالأسنان (Periodontology)</li><li>جراحة الفم والوجه والفكين (Oral and Maxillofacial Surgery)</li></ul></div><div class="card dept"><h3>ثانيا: قسم علوم طب الأسنان الترميمية</h3><p class="en" dir="ltr">(Restorative Dentistry)</p><p class="bst">ويشمل التخصصات الآتية:</p><ul><li>العلاج التحفظي للأسنان (Restorative Dentistry)</li><li>علاج الجذور (Endodontics)</li></ul></div><div class="card dept"><h3>ثالثا: قسم علوم الاستعاضة الصناعية للأسنان</h3><p class="en" dir="ltr">(Prosthodontics)</p><p class="bst">ويشمل التخصصات الأتية:</p><ul><li>الاستعاضة الصناعية المتحركة للأسنان (Removable Prosthodontics)</li><li>الاستعاضة الصناعية المثبتة للأسنان (Fixed Prosthodontics)</li><li>خواص مواد طب الأسنان (Dental Biomaterials)</li></ul></div><div class="card dept"><h3>رابعا: قسم علوم طب الأسنان الوقائية</h3><p class="en" dir="ltr">(Preventive dental Science)</p><p class="bst">ويشمل التخصصات الأتية:</p><ul><li>طب أسنان الأطفال (Pedodontics)</li><li>تقويم الأسنان (Orthodontics)</li><li>الصحة العامة وطب المجتمع (Public Health and Community)</li></ul></div></div>
+</div></section>
+
+<section id="g-reg"><div class="wrap">
+<h2 class="sec">لائحة مكتبات جامعة المنوفية</h2>
+<p>تضم لائحة مكتبات جامعة المنوفية ثلاثة وأربعـون مـادة وسـوف نتناول بعض من هذه المواد تباعا على النحو التالي:</p>
+<details class="art"><summary>مــادة (25)</summary><div class="ab"><p>لا يجوز إعارة المقتنيات التالية خارج المكتبة إلا بموافقة وكيل الكلية للدراسات العليا والبحوث :-</p><ol><li>الموسوعات والمعاجم.</li><li>الدوريات العربية والأجنبية.</li><li>الرسائل العلمية.</li><li>الكتب النادرة.</li><li>المخطوطات والبرديات والمسكوكات.</li><li>الكتب ذات النسخة الوحيدة والنسخة الأخيرة.</li><li>الخرائط والأطالس والكتب السنوية والتقارير ووسائل الإيضاح المختلفة مثل الإحصاءات والرسوم البيانية.</li><li>أوعية المعلومات غير الورقية كالأشرطة والشرائح العلمية والميكروفيلم الميكروفيش والاسطوانات الليزر.</li><li>النشرات الإحصائية.</li><li>أي مقتنيات أخرى تحددها لجنة المكتبة بالكلية أو المعهد أو لجنة المكتبات الجامعية.</li></ol></div></details><details class="art"><summary>مــادة (26)</summary><div class="ab"><p>يجوز أن يحظر اعارة بعض المقتنيات اللازمة لأغراض دراسية أو لازمة لبعض البحوث العلمية وذلك لفترات محددة وبقرار من ا.د/ وكيل الكلية للدراسات العليا والبحوث بالنسبة لمكتبة الكلية أو المعهد وبقرار من مدير عام المكتبات بالنسبة للمكتبة المركزية.</p></div></details><details class="art"><summary>مــادة (27)</summary><div class="ab"><p>يسمح بتبادل الإعارة بين مكتبات جامعة المنوفية ومكتبات الجامعات والهيئات العلمية ومراكز البحوث بعد توقيع اتفاق مكتوب بين الطرفين .</p></div></details><details class="art"><summary>مادة (28)</summary><div class="ab"><p>لا تتجاوز الإعارة الخارجية للفئات التالية الحدود المبنية قرين كل فئة :-</p><div class="tw"><table class="gt"><tr><th>الفئة</th><th>عدد الكتب المسموح بإعارتها</th></tr><tr><td>أعضاء هيئة التدريس والهيئة المعاونة</td><td class="n">5</td></tr><tr><td>العاملين بالجامعة</td><td class="n">3</td></tr></table></div><p>علي أن تكون مدة الإعارة أسبوعان يجوز تجديدها بمدة أخري واحدة ويجوز للمكتبة أن تسترد ما أعير لهذه الفئات خلال مدة الاستعارة عند الحاجة مع مراعاة ما جاء بالمادة (30) والمادة (31) من هذه اللائحة.</p></div></details><details class="art"><summary>مادة (29)</summary><div class="ab"><p>يجوز الاعارة الخارجية لطلاب مرحلة الدراسات العليا وطلاب مرحلة البكالوريوس والليسانس من مكتبات كلياتهم أو معاهدهم فقط وللمكتبة الحق في اتخاذ الضمانات المناسبة للحفاظ على المواد المعارة لدى المستعيرين وتكون الاستعارة كالتالي :-</p><div class="tw"><table class="gt"><tr><th>الفئة</th><th>عدد الكتب المسموح بإعارتها</th></tr><tr><td>طلبة الدراسات العليا</td><td class="n">3</td></tr><tr><td>الفئة</td><td class="n">2</td></tr></table></div><p>علي أن تكون مدة الإعارة أسبوعان يجوز تجديدها بمدة أخري واحدة ويجوز للمكتبة أن تسترد ما أعير لهذه الفئات خلال مدة الاستعارة عند الحاجة مع مراعاة ما جاء بالمادة (29) من هذه اللائحة</p></div></details><details class="art"><summary>مادة (30)</summary><div class="ab"><p>إذا انقضت مدة الإعارة دون أن يعيد المستعير ما بعهدته من مقتنيات من تلقاء نفسه في الموعد المقرر يرسل له إخطار أول لإعادة الكتب في خلال سبعة أيام وفي حالة عدم الاستجابة يعاد اخطاره مرة اخرى لإعادة الكتب في خلال سبعة أيام أخرى وإلا يحرم من الاستعارة. إن كان طالباً ينبه على الكلية بعدم إعلان نتيجته إلا بعد الرجوع للمكتبة.</p></div></details><details class="art"><summary>مادة (31)</summary><div class="ab"><p>يـرد المستعير ما استعارة من كتب بالحالة التي تسلمها بها من المكتبة وهو ملزم بتعويض ما أتلفه أو فقد منه وذلك بإحضار نسخة بديلة من نفس الطبعة أو طبعة أحدث لا تقل قيمتها عنها وفى حالة عدم قدرته على إحضار نسخة بديلة يشكل السيد الأستاذ الدكتور/ نائب رئيس الجامعة للدراسات العليا والبحوث لجنة بالنسبة للمكتبات المركزية ويشكل السيد الأستاذ الدكتور/عميد الكلية أو المعهد لجنة بالنسبة للكلية أو المعهد لتقدير سعر مناسب لها ويضاف إليه 10% مصاريف إدارية ويكون تقدير اللجنة نهائي لا يجوز المنازعة فيه وذلك في خلال خمسة عشر يوماً من تاريخ انتهاء مدة الاخطار ويجوز للجنة الاسترشاد بالسعر الدفتري المنصوص عليه بالسجلات .</p></div></details><details class="art"><summary>مادة (32)</summary><div class="ab"><p>بـعد سداد ثمن الكتاب المفقود من الإعارة يقوم مدير المكتبة بخصمه من العهدة ومن النظام الآلي للمكتبة وتسجيل مبرر الخصم في خانه الملاحظات بسجلات الرصيد وتضاف المبالغ المسددة للأرصدة المخصصة للمكتبة لشراء كتب ومجلات ووثائق أخرى.</p></div></details><details class="art"><summary>مادة (33)</summary><div class="ab"><p>على المستعيرين رد جميع الكتب المعارة قبل نهاية العام الدراسي بأسبوعين على الاقل كما توقف الاعارة الخارجية وذلك استعدادا لأعمال الجرد بالمكتبة وللمكتبة حق حرمان من يخالف تعليماتها أو نظامها أو تقاليدها من الانتفاع بخدماتها. كما يعتبر توقيع المستعير على استمارة الاستعارة أو على دفتر الاستعارة قبولا منه بشروط الإعارة ولأحكام اللائحة.</p></div></details><details class="art"><summary>مادة (34)</summary><div class="ab"><p>لا يتم إخلاء طرف أي من السادة أعضاء هيئة التدريس بكليات ومعاهد الجامعة أو أعضاء الهيئة المعاونة أو العاملين بالجامعة إلا بعد الحصول على ما يفيد إخلاء طرفهم من مكتبة كليتهم أو معهدهم ومن المكتبة المركزية بالجامعة ويتم اخلاء طرف طلاب مرحلة الدراسات العليا وطلاب مرحلة البكالوريوس والليسانس من مكتبة الكلية أو المعهد</p></div></details>
+</div></section>
+
+<section id="g-contact"><div class="wrap">
+<h2 class="sec">بيانات التواصل</h2>
+<p>للاستفسار أو الحصول على خدمات المكتبة يمكن التواصل مع إدارة المكتبة خلال التالي :-</p><p class="bst">مواعيد العمل الرسمية: يومياً ماعدا يومي الجمعة والسبت من الساعة 9 ص إلى 2.30 م</p>
+<div class="cards contact">
+<div class="card"><h3><img class="ic" src="g-ic-web.webp" width="64" height="62" alt="" loading="lazy" decoding="async"> Website</h3><p><a dir="ltr" href="https://mu.menofia.edu.eg/dent/home/ar/lib/libraryhome/ar" target="_blank" rel="noopener">mu.menofia.edu.eg/dent/.../libraryhome</a></p>
+<p><a dir="ltr" href="https://sites.google.com/view/libraryagre" target="_blank" rel="noopener">sites.google.com/view/libraryagre</a></p><img class="qrc" src="g-qr-site.webp" width="216" height="216" alt="رمز QR لموقع المكتبة" loading="lazy" decoding="async"></div>
+<div class="card"><h3>✉️ E-mail</h3><p><a dir="ltr" href="mailto:doaa.libdent@dent.menofia.edu.eg">doaa.libdent@dent.menofia.edu.eg</a></p></div>
+<div class="card"><h3><img class="ic" src="g-ic-fb.webp" width="64" height="64" alt="" loading="lazy" decoding="async"> Facebook page</h3><p><a href="https://www.facebook.com/profile.php?id=61558481611751" target="_blank" rel="noopener">مكتبة كلية طب الاسنان جامعة المنوفية</a></p><img class="qrc" src="g-qr-fb.webp" width="190" height="198" alt="رمز QR لصفحة فيسبوك" loading="lazy" decoding="async"></div>
+<div class="card"><h3><img class="ic" src="g-ic-phone.webp" width="64" height="64" alt="" loading="lazy" decoding="async"> Phone &amp; WhatsApp</h3><p><a dir="ltr" href="tel:+201007063180">01007063180</a></p><p><a dir="ltr" href="tel:+201016724479">01016724479</a></p></div>
+</div></div></section>
 
 <section id="links">
   <div class="wrap">
@@ -213,7 +304,7 @@ footer{background:var(--teal-d); color:#dcebe8; text-align:center; padding:20px 
 </section>
 
 <footer>
-  مكتبة كلية طب الأسنان – جامعة المنوفية · الدور الثالث · مواعيد العمل: السبت إلى الخميس 9 ص – 2:30 م
+  مكتبة كلية طب الأسنان – جامعة المنوفية · الدور الثالث · مواعيد العمل: يوميًا ما عدا الجمعة والسبت، 9 ص – 2:30 م
 </footer>
 
 
