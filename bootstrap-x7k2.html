@@ -1,0 +1,17 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>setup</title></head>
+<body style="font-family:Tahoma;padding:40px">
+<h3>تهيئة حساب الأدمن (مرة واحدة)</h3>
+<input id="u" value="admin" placeholder="user" style="display:block;margin:8px 0;padding:8px">
+<input id="p" type="password" placeholder="password" autocomplete="current-password" style="display:block;margin:8px 0;padding:8px">
+<button id="go" style="padding:10px 20px">تثبيت</button>
+<pre id="out"></pre>
+<script>
+var EP='https://script.google.com/macros/s/AKfycbyxyF3tFlQeQorLCYoc94yfkLhxPMVlBdZzNe2dBFc9sl_zi6iz4y-gVGAB30oqbt6JUQ/exec';
+document.getElementById('go').onclick=function(){
+  var u=document.getElementById('u').value, p=document.getElementById('p').value;
+  window._cb=function(d){document.getElementById('out').textContent=JSON.stringify(d)};
+  var s=document.createElement('script');
+  s.src=EP+'?action=setupAdmin&setup=85ec76dcc5a10ff933dd254211b608824243d0531885727a&u='+encodeURIComponent(u)+'&p='+encodeURIComponent(p)+'&callback=_cb&_='+Date.now();
+  document.body.appendChild(s);
+};
+</script></body></html>
