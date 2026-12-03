@@ -45,9 +45,29 @@
   .hidden{display:none}
   .foot{color:var(--muted);font-size:12px;margin:16px 0;text-align:center}
   @media(max-width:640px){.wrap{padding:10px}.card{padding:12px}td.ac{white-space:normal}}
+
+.spin{display:inline-block;width:16px;height:16px;border:2px solid currentColor;border-top-color:transparent;border-radius:50%;animation:sp .7s linear infinite;vertical-align:middle}
+@keyframes sp{to{transform:rotate(360deg)}}
+#ldbar{position:fixed;top:0;left:0;right:0;height:3px;z-index:120;background:linear-gradient(90deg,transparent,#c0902f,transparent) no-repeat;background-size:40% 100%;animation:bar 1s linear infinite;display:none}
+body.busy #ldbar{display:block}
+@keyframes bar{from{background-position:-40% 0}to{background-position:140% 0}}
+#ldpill{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:121;background:#0b2f45;color:#fff;border-radius:999px;padding:6px 16px;font-size:13.5px;display:none;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+body.busy #ldpill{display:block}
+.catload{text-align:center;padding:36px 0;color:#0f6f68;font-size:15px}.catload .spin{width:22px;height:22px;margin-inline-end:8px}
+body.busy #bbox .go{opacity:.75;pointer-events:none}
+body.busy #bbox .go:after{content:"";display:inline-block;width:14px;height:14px;margin-inline-start:8px;border:2px solid #fff;border-top-color:transparent;border-radius:50%;animation:sp .7s linear infinite;vertical-align:middle}
+#cdlg{display:none;position:fixed;inset:0;z-index:130;background:rgba(0,0,0,.45);align-items:center;justify-content:center;padding:16px}
+#cdlg.open{display:flex}
+#cdlg .cb{background:#fff;border-radius:14px;padding:22px;width:min(360px,100%);text-align:center;box-shadow:0 12px 34px rgba(0,0,0,.25)}
+#cdlg p{font-size:16px;margin-bottom:16px;color:#16252e}
+#cdlg button{font-family:inherit;font-size:15px;padding:9px 22px;border-radius:8px;cursor:pointer;margin:0 5px;border:1px solid #0f6f68}
+#cdlg .y{background:#0f6f68;color:#fff}#cdlg .n{background:#fff;color:#0f6f68}
 </style>
 </head>
 <body>
+<div id="ldbar"></div><div id="ldpill"><span class="spin"></span> جاري التحميل…</div>
+<div id="cdlg"><div class="cb"><p id="cdmsg"></p><button class="y" id="cdy">نعم، خروج</button><button class="n" id="cdn">إلغاء</button></div></div>
+
 <header><b>إدارة الاستعارة</b><a href="index.html">رجوع للموقع</a></header>
 <div class="wrap">
 <div class="card" id="gate">
@@ -77,8 +97,13 @@
 
 <script>
 var EP='https://script.google.com/macros/s/AKfycbzcai9GtIJzLkIHyyNTd3zoTd6_hx9sRJHfm34vs8yp2QQ5H7XDS2yhQwu6i0izhHgdyw/exec';
+
+var _busyN=0;
+function busy(d){_busyN=Math.max(0,_busyN+d);document.body.classList.toggle('busy',_busyN>0)}
+function bConfirm(msg,yes){var d=document.getElementById('cdlg');document.getElementById('cdmsg').textContent=msg;d.classList.add('open');document.getElementById('cdy').onclick=function(){d.classList.remove('open');yes()};document.getElementById('cdn').onclick=function(){d.classList.remove('open')};d.onclick=function(e){if(e.target===d)d.classList.remove('open')}}
 var KU='libadmin_u', KP='libadmin_p', DATA=null, STU=null, CUR='open';
-function api(params, done){
+function api(params, done0){
+  busy(1);var done=function(r){busy(-1);done0(r)};
   var name='acb'+Math.floor(Math.random()*1e9);
   window[name]=function(d){ try{delete window[name]}catch(e){window[name]=null} done(d); };
   params.callback=name;
@@ -199,7 +224,7 @@ document.getElementById('g-go').onclick=function(){
   setCreds(u,p);document.getElementById('g-err').textContent='';
   api(merge({action:'adminList'},auth()),function(d){if(d.ok)enter(d);else badAuth()});
 };
-document.getElementById('app-out').onclick=function(){clearCreds();DATA=null;STU=null;showApp(false)};
+document.getElementById('app-out').onclick=function(){bConfirm('هل تريد تسجيل الخروج؟',function(){clearCreds();DATA=null;STU=null;showApp(false)})};
 (function(){
   var c=creds();
   if(c[0]&&c[1]){api(merge({action:'adminList'},auth()),function(d){if(d.ok)enter(d);else if(d.error==='auth')clearCreds()})}
