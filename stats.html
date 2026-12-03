@@ -18,28 +18,31 @@
   #gate button{width:100%;padding:10px;font-size:15px;background:#0c6b57;color:#fff;border:0;border-radius:8px;cursor:pointer;font-family:inherit}
   #gate .err{color:#b3261e;font-size:13px;min-height:18px;margin-bottom:8px}
   #content{display:none}
+  #out{background:none;border:0;color:#7a8a85;font-size:12px;cursor:pointer;margin-top:10px;text-decoration:underline;font-family:inherit}
 </style>
 </head>
 <body>
 <div id="gate">
   <h2>أسئلة شات المكتبة</h2>
   <div class="err" id="err"></div>
-  <input id="key" type="password" placeholder="مفتاح العرض" autocomplete="off">
-  <button id="go">عرض</button>
+  <input id="u" type="text" placeholder="اسم المستخدم" value="admin" autocomplete="username">
+  <input id="p" type="password" placeholder="كلمة السر" autocomplete="current-password">
+  <button id="go">دخول</button>
 </div>
 <div id="content">
   <h2>أسئلة شات المكتبة — الأكثر سؤالًا</h2>
   <p style="font-size:15px">إجمالي الأسئلة: <b id="total">…</b></p>
   <table id="tbl"></table>
   <p class="foot">مكتبة كلية طب الأسنان – جامعة المنوفية</p>
+  <button id="out">تسجيل الخروج</button>
 </div>
 <script>
 var EP='https://script.google.com/macros/s/AKfycbzhl5wFeBb3NqACm-AAhzIuZ_oRtcuAcXubagKz6o9Hg6qk3DZ7Azof__Z8HRvBe9cH/exec';
-var K='libstats_key', timer=null;
+var KU='libstats_u', KP='libstats_p', timer=null;
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
-function getKey(){try{return localStorage.getItem(K)||''}catch(e){return ''}}
-function setKey(v){try{localStorage.setItem(K,v)}catch(e){}}
-function clearKey(){try{localStorage.removeItem(K)}catch(e){}}
+function getCreds(){try{return [localStorage.getItem(KU)||'', localStorage.getItem(KP)||'']}catch(e){return ['','']}}
+function setCreds(u,p){try{localStorage.setItem(KU,u);localStorage.setItem(KP,p)}catch(e){}}
+function clearCreds(){try{localStorage.removeItem(KU);localStorage.removeItem(KP)}catch(e){}}
 function showGate(msg){
   document.getElementById('content').style.display='none';
   document.getElementById('gate').style.display='block';
@@ -52,7 +55,7 @@ function showContent(){
   if(!timer){timer=setInterval(loadStats,30000)}
 }
 function renderStats(d){
-  if(!d||typeof d.total==='undefined'){badKey();return}
+  if(!d||typeof d.total==='undefined'){badCreds();return}
   document.getElementById('total').textContent=d.total;
   var h='';
   for(var i=0;i<d.questions.length;i++){
@@ -62,24 +65,25 @@ function renderStats(d){
   document.getElementById('tbl').innerHTML=h;
   showContent();
 }
-function badKey(){clearKey();showGate('المفتاح غير صحيح')}
+function badCreds(){clearCreds();showGate('بيانات الدخول غير صحيحة')}
 function loadStats(){
-  var k=getKey();
-  if(!k){showGate('');return}
+  var c=getCreds();
+  if(!c[0]||!c[1]){showGate('');return}
   var s=document.createElement('script');
-  s.src=EP+'?view='+encodeURIComponent(k)+'&format=json&callback=renderStats&_='+Date.now();
+  s.src=EP+'?u='+encodeURIComponent(c[0])+'&p='+encodeURIComponent(c[1])+'&format=json&callback=renderStats&_='+Date.now();
   s.onload=function(){s.remove()};
-  s.onerror=function(){s.remove();badKey()};
+  s.onerror=function(){s.remove();badCreds()};
   document.body.appendChild(s);
 }
 document.getElementById('go').onclick=function(){
-  var v=document.getElementById('key').value.trim();
-  if(!v)return;
-  setKey(v);loadStats();
+  var u=document.getElementById('u').value.trim(), p=document.getElementById('p').value;
+  if(!u||!p)return;
+  setCreds(u,p);loadStats();
 };
-document.getElementById('key').addEventListener('keydown',function(e){
+document.getElementById('p').addEventListener('keydown',function(e){
   if(e.key==='Enter'){document.getElementById('go').click()}
 });
+document.getElementById('out').onclick=function(){clearCreds();showGate('')};
 loadStats();
 </script>
 </body>
