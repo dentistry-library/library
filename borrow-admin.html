@@ -6,52 +6,78 @@
 <meta name="robots" content="noindex,nofollow">
 <title>إدارة الاستعارة — مكتبة كلية طب الأسنان</title>
 <style>
-  body{font-family:Tahoma,Arial,sans-serif;background:#f4f6f5;margin:0;padding:16px;color:#173a30}
-  .card{max-width:760px;margin:24px auto;background:#fff;border-radius:10px;padding:20px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
-  h2{color:#0c6b57;font-size:19px;margin:0 0 12px}
-  h3{color:#0c6b57;font-size:16px;margin:18px 0 8px}
-  input{padding:8px;font-size:14px;border:1px solid #cfd8d5;border-radius:8px;font-family:inherit;box-sizing:border-box}
-  #gate input{width:100%;margin-bottom:10px;padding:10px;font-size:15px}
-  button.go{padding:11px;font-size:15px;background:#0c6b57;color:#fff;border:0;border-radius:8px;cursor:pointer;font-family:inherit}
-  #gate button.go{width:100%}
-  button.sm{padding:6px 10px;font-size:13px;background:#0c6b57;color:#fff;border:0;border-radius:6px;cursor:pointer;font-family:inherit;margin:2px 0}
-  button.sm.gray{background:#7a8a85}
-  .err{color:#b3261e;font-size:13px;min-height:18px;margin-bottom:6px}
-  table{width:100%;border-collapse:collapse;font-size:13px}
-  td{padding:8px 6px;border-bottom:1px solid #e5eae8;vertical-align:top}
-  .st{font-size:12px;color:#7a8a85}
-  .foot{color:#7a8a85;font-size:12px;margin-top:14px;text-align:center}
-  .hidden{display:none}
-  .ok{color:#0c6b57;font-size:13px;min-height:18px;margin-bottom:6px}
+  :root{--teal:#0f6f68;--navy:#0b2f45;--line:#e2e8ea;--muted:#5d6d75;--gold:#c0902f}
+  *{box-sizing:border-box}
+  body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:#f4f6f5;margin:0;color:#16252e;line-height:1.6}
+  header{background:var(--navy);color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+  header b{font-size:17px}header a{color:#e9c883;font-size:13px;text-decoration:none}
+  .wrap{max-width:1000px;margin:0 auto;padding:16px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;box-shadow:0 1px 3px rgba(11,47,69,.06)}
+  #gate{max-width:420px;margin:30px auto}
+  h2{color:var(--navy);font-size:19px;margin:0 0 12px}
+  input{padding:9px;font-size:14px;border:1px solid #cfd8d5;border-radius:8px;font-family:inherit}
+  #gate input{width:100%;margin-bottom:10px;padding:11px;font-size:15px}
+  button{font-family:inherit;cursor:pointer}
+  button.go{width:100%;padding:11px;font-size:15px;background:var(--teal);color:#fff;border:0;border-radius:8px}
+  button.sm{padding:6px 11px;font-size:13px;background:var(--teal);color:#fff;border:0;border-radius:6px;margin:2px 0}
+  button.sm.gray{background:#6b7c84}
+  button.sm.red{background:#b3261e}
+  .tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+  .tabs button{padding:9px 16px;border:1px solid var(--line);background:#fff;border-radius:8px;font-size:14.5px;font-weight:600;color:var(--muted)}
+  .tabs button.on{background:var(--teal);border-color:var(--teal);color:#fff}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:14px}
+  .stat{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+  .stat b{display:block;font-size:22px;color:var(--navy)}.stat span{font-size:12.5px;color:var(--muted)}
+  .stat.bad b{color:#b3261e}
+  .err{color:#b3261e;font-size:13px;min-height:18px}.ok{color:var(--teal);font-size:13px;min-height:18px}
   .tw{overflow-x:auto}
-  input.dy{width:70px}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th{background:#eef3f2;color:var(--navy);text-align:start;padding:9px 8px;font-size:13px;white-space:nowrap}
+  td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+  tr.late td{background:#fff3f1}
+  .nm{font-weight:700;color:var(--navy)}.st{font-size:12px;color:var(--muted)}
+  .tag{display:inline-block;padding:1px 9px;border-radius:999px;font-size:12px;background:#e8f2f1;color:var(--teal);font-weight:600}
+  .tag.late{background:#fde4e0;color:#b3261e}.tag.res{background:#fdf1d8;color:#8a6414}.tag.off{background:#eceff0;color:#5d6d75}
+  a.ph{direction:ltr;unicode-bidi:embed;color:var(--teal);text-decoration:none;font-weight:600}
+  input.dy{width:64px;padding:5px}
+  input.sn{width:100%;margin-bottom:4px;padding:6px}
   td.ac{white-space:nowrap}
-  @media(max-width:520px){body{padding:8px}.card{padding:14px;margin:12px auto} td.ac{white-space:normal}}
-  input.due{width:130px}
+  .hidden{display:none}
+  .foot{color:var(--muted);font-size:12px;margin:16px 0;text-align:center}
+  @media(max-width:640px){.wrap{padding:10px}.card{padding:12px}td.ac{white-space:normal}}
 </style>
 </head>
 <body>
+<header><b>إدارة الاستعارة</b><a href="index.html">رجوع للموقع</a></header>
+<div class="wrap">
 <div class="card" id="gate">
-  <h2>إدارة الاستعارة — دخول أمين المكتبة</h2>
+  <h2>دخول أمين المكتبة</h2>
   <div class="err" id="g-err"></div>
   <input id="g-u" type="text" placeholder="اسم المستخدم" value="admin" autocomplete="username">
   <input id="g-p" type="password" placeholder="كلمة السر" autocomplete="current-password">
   <button class="go" id="g-go">دخول</button>
 </div>
 
-<div class="card hidden" id="app">
-  <h2>إدارة الاستعارة</h2>
-  <p class="st">الاستعارة تتم تلقائيًا للكتب المتاحة. من هنا تراجع المدة وتعدّلها (يصل الطالب إيميل بالمدة الجديدة)، أو تسجّل الإرجاع.</p>
+<div class="hidden" id="app">
+  <div class="stats" id="stats"></div>
+  <div class="tabs">
+    <button id="t-open" class="on" onclick="tab('open')">الاستعارات والحجوزات الحالية</button>
+    <button id="t-hist" onclick="tab('hist')">السجل (مرتجعة / ملغاة)</button>
+    <button id="t-stu" onclick="tab('stu')">الطلاب المسجلين</button>
+  </div>
   <div class="err" id="app-err"></div><div class="ok" id="app-ok"></div>
-  <div class="tw"><table id="loans"></table></div>
-  <p style="text-align:center;margin:12px 0 0"><button class="sm gray" id="app-out">تسجيل الخروج</button></p>
+  <div class="card">
+    <p class="st" id="hint"></p>
+    <div class="tw"><table id="tbl"></table></div>
+  </div>
+  <p style="text-align:center;margin:14px 0 0"><button class="sm gray" id="app-out">تسجيل الخروج</button></p>
 </div>
-
 <p class="foot">مكتبة كلية طب الأسنان – جامعة المنوفية</p>
+</div>
 
 <script>
 var EP='https://script.google.com/macros/s/AKfycbzcai9GtIJzLkIHyyNTd3zoTd6_hx9sRJHfm34vs8yp2QQ5H7XDS2yhQwu6i0izhHgdyw/exec';
-var KU='libadmin_u', KP='libadmin_p';
+var KU='libadmin_u', KP='libadmin_p', DATA=null, STU=null, CUR='open';
 function api(params, done){
   var name='acb'+Math.floor(Math.random()*1e9);
   window[name]=function(d){ try{delete window[name]}catch(e){window[name]=null} done(d); };
@@ -63,37 +89,77 @@ function api(params, done){
   s.onerror=function(){s.remove();done({ok:false,error:'net'})};
   document.body.appendChild(s);
 }
-function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/'/g,'&#39;')}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
 function creds(){try{return [localStorage.getItem(KU)||'', localStorage.getItem(KP)||'']}catch(e){return ['','']}}
 function setCreds(u,p){try{localStorage.setItem(KU,u);localStorage.setItem(KP,p)}catch(e){}}
 function clearCreds(){try{localStorage.removeItem(KU);localStorage.removeItem(KP)}catch(e){}}
 function auth(){var c=creds();return {u:c[0],p:c[1]}}
 function merge(a,b){for(var k in b)a[k]=b[k];return a}
-function showApp(ok){
-  document.getElementById('gate').classList.toggle('hidden', ok);
-  document.getElementById('app').classList.toggle('hidden', !ok);
-}
+function showApp(ok){document.getElementById('gate').classList.toggle('hidden',ok);document.getElementById('app').classList.toggle('hidden',!ok)}
 function badAuth(){clearCreds();showApp(false);document.getElementById('g-err').textContent='بيانات الدخول غير صحيحة'}
-var STL={active:'مستعار الآن',reserved:'محجوز'};
 function say(t,bad){document.getElementById('app-err').textContent=bad?t:'';document.getElementById('app-ok').textContent=bad?'':t}
-function EM(c){return {auth:'انتهت الجلسة، سجّل دخولك تاني',days:'عدد الأيام غير صحيح (١ إلى ٦٠)',date:'التاريخ غير صحيح',conflict:'المدة الجديدة تتعارض مع حجز آخر على نفس الكتاب',loan:'الطلب غير موجود'}[c]||'حصل خطأ'}
-function render(d){
-  var h='';
-  for(var i=0;i<d.loans.length;i++){
-    var L=d.loans[i], id=esc(L.id);
-    h+='<tr><td><b>'+esc(L.book)+'</b><br><span class="st">'+esc(L.email)+'<br>'+(STL[L.status]||esc(L.status))+(L.overdue?' · <span style="color:#b3261e">متأخر</span>':'')+' · من '+esc(L.start)+' إلى '+esc(L.end)+' ('+esc(L.days||'')+' يوم)</span></td>'
+var EMS={auth:'انتهت الجلسة، سجّل دخولك تاني',days:'عدد الأيام غير صحيح (١ إلى ٦٠)',date:'التاريخ غير صحيح',conflict:'المدة الجديدة تتعارض مع حجز تاني للكتاب',loan:'الاستعارة غير موجودة',email:'الطالب غير موجود',name:'اكتب الاسم ثلاثي',phone:'رقم الموبايل غير صحيح',net:'مشكلة اتصال، حاول تاني'};
+function EM(c){return EMS[c]||'حصل خطأ، حاول تاني'}
+var STL={active:'مستعار الآن',reserved:'محجوز',returned:'تم الإرجاع',canceled:'ألغاه الطالب',rejected:'ألغته المكتبة'};
+function phone(p){if(!p)return '<span class="st">—</span>';var w=p.replace(/^0/,'20');return '<a class="ph" href="tel:'+esc(p)+'">'+esc(p)+'</a> <a class="st" target="_blank" rel="noopener" href="https://wa.me/'+esc(w)+'">واتساب</a>'}
+function who(L){return '<span class="nm">'+(L.name?esc(L.name):'<span style="color:#b3261e">بدون اسم</span>')+'</span><br><span class="st">'+esc(L.email)+'</span>'}
+function stats(d){
+  var late=0,act=0,res=0;d.loans.forEach(function(L){if(L.overdue)late++;if(L.status==='active')act++;if(L.status==='reserved')res++});
+  document.getElementById('stats').innerHTML='<div class="stat"><b>'+act+'</b><span>مستعار الآن</span></div><div class="stat"><b>'+res+'</b><span>محجوز</span></div><div class="stat'+(late?' bad':'')+'"><b>'+late+'</b><span>متأخر</span></div>'+(STU?'<div class="stat"><b>'+STU.length+'</b><span>طالب مسجّل</span></div>':'');
+}
+function renderOpen(){
+  var d=DATA,h='<tr><th>الطالب</th><th>الموبايل</th><th>الكتاب</th><th>الحالة والمواعيد</th><th>إجراءات</th></tr>';
+  d.loans.forEach(function(L){
+    var id=esc(L.id);
+    h+='<tr'+(L.overdue?' class="late"':'')+'><td>'+who(L)+'</td><td>'+phone(L.phone)+'</td><td><b>'+esc(L.book)+'</b></td>'
+      +'<td><span class="tag'+(L.overdue?' late':L.status==='reserved'?' res':'')+'">'+(L.overdue?'متأخر':(STL[L.status]||esc(L.status)))+'</span><br><span class="st">طُلب '+esc(L.requested)+'<br>من '+esc(L.start)+' إلى '+esc(L.end)+' ('+esc(L.days)+' يوم)</span></td>'
       +'<td class="ac"><label class="st">المدة بالأيام <input class="dy" type="number" min="1" max="60" id="dy-'+id+'" value="'+esc(L.days||'')+'"></label><br>'
       +'<button class="sm" data-id="'+id+'" onclick="setDays(this.dataset.id)">حفظ المدة</button> '
-      +'<button class="sm gray" data-id="'+id+'" onclick="act(\'adminReturn\',this.dataset.id,\'تم تسجيل الإرجاع\')">اترجع</button> '
-      +'<button class="sm gray" data-id="'+id+'" onclick="if(confirm(\'إلغاء هذه الاستعارة؟\'))act(\'adminReject\',this.dataset.id,\'تم الإلغاء\')">إلغاء</button></td></tr>';
-  }
-  if(!d.loans.length) h='<tr><td class="st">لا توجد استعارات أو حجوزات حالية.</td></tr>';
-  document.getElementById('loans').innerHTML=h;
+      +'<button class="sm gray" data-id="'+id+'" onclick="act(\'adminReturn\',this.dataset.id,\'تم تسجيل الإرجاع\')">تم الإرجاع</button> '
+      +'<button class="sm red" data-id="'+id+'" onclick="if(confirm(\'إلغاء هذه الاستعارة؟\'))act(\'adminReject\',this.dataset.id,\'تم الإلغاء\')">إلغاء</button></td></tr>';
+  });
+  if(!d.loans.length)h='<tr><td class="st">لا توجد استعارات أو حجوزات حالية.</td></tr>';
+  document.getElementById('hint').textContent='الاستعارة تتم تلقائيًا للكتب المتاحة. من هنا تتابع مين استعار، وتعدّل المدة (يوصل الطالب إيميل بالمدة الجديدة)، أو تسجّل الإرجاع. الصفوف الحمراء متأخرة.';
+  document.getElementById('tbl').innerHTML=h;
 }
+function renderHist(){
+  var d=DATA,h='<tr><th>الطالب</th><th>الموبايل</th><th>الكتاب</th><th>الحالة والمواعيد</th></tr>';
+  d.history.forEach(function(L){
+    h+='<tr><td>'+who(L)+'</td><td>'+phone(L.phone)+'</td><td><b>'+esc(L.book)+'</b></td><td><span class="tag off">'+(STL[L.status]||esc(L.status))+'</span><br><span class="st">من '+esc(L.start)+' إلى '+esc(L.end)+'</span></td></tr>';
+  });
+  if(!d.history.length)h='<tr><td class="st">السجل فاضي.</td></tr>';
+  document.getElementById('hint').textContent='آخر الاستعارات المنتهية (مرتجعة أو ملغاة).';
+  document.getElementById('tbl').innerHTML=h;
+}
+function renderStu(){
+  var h='<tr><th>الاسم والموبايل</th><th>الإيميل</th><th>الحساب</th><th>إجراءات</th></tr>';
+  if(!STU){document.getElementById('tbl').innerHTML='<tr><td class="st">جاري التحميل...</td></tr>';return}
+  STU.forEach(function(S,i){
+    h+='<tr><td><input class="sn" id="sn-'+i+'" placeholder="الاسم الثلاثي" value="'+esc(S.name)+'"><input class="sn" id="sp-'+i+'" placeholder="الموبايل" dir="ltr" value="'+esc(S.phone)+'"></td>'
+      +'<td class="st">'+esc(S.email)+'<br>سجّل '+esc(S.created)+'</td>'
+      +'<td><span class="tag'+(S.verified?'':' res')+'">'+(S.verified?'مفعّل':'غير مفعّل')+'</span></td>'
+      +'<td class="ac"><button class="sm" data-i="'+i+'" onclick="saveStu(+this.dataset.i)">حفظ البيانات</button>'+(S.verified?'':' <button class="sm gray" data-i="'+i+'" onclick="verStu(+this.dataset.i)">تفعيل يدوي</button>')+'</td></tr>';
+  });
+  if(!STU.length)h='<tr><td class="st">لا يوجد طلاب مسجلون.</td></tr>';
+  document.getElementById('hint').textContent='كل الحسابات المسجلة. لو الطالب ماوصلهوش كود التفعيل (يتشيك على Spam) تقدر تفعّل حسابه من هنا، وتعدّل اسمه أو موبايله.';
+  document.getElementById('tbl').innerHTML=h;
+}
+function tab(t){
+  CUR=t;['open','hist','stu'].forEach(function(x){document.getElementById('t-'+x).classList.toggle('on',x===t)});
+  if(t==='stu'&&!STU){loadStu(renderStu);renderStu();return}
+  paint();
+}
+function paint(){if(!DATA)return;stats(DATA);CUR==='open'?renderOpen():CUR==='hist'?renderHist():renderStu()}
 function loadAll(cb){
   api(merge({action:'adminList'},auth()),function(d){
-    if(!d.ok){ if(d.error==='auth') badAuth(); return; }
-    render(d); if(cb)cb();
+    if(!d.ok){if(d.error==='auth')badAuth();else say(EM(d.error),1);return}
+    DATA=d;paint();if(cb)cb();
+  });
+}
+function loadStu(cb){
+  api(merge({action:'adminStudents'},auth()),function(d){
+    if(!d.ok){if(d.error==='auth')badAuth();return}
+    STU=d.students;if(cb)cb();
   });
 }
 function setDays(id){
@@ -112,24 +178,31 @@ function act(a,id,msg){
     loadAll(function(){say(msg)});
   });
 }
+function saveStu(i){
+  var S=STU[i];say('جاري الحفظ...');
+  api(merge({action:'adminSetProfile',email:S.email,name:document.getElementById('sn-'+i).value,phone:document.getElementById('sp-'+i).value},auth()),function(d){
+    if(!d.ok){say(EM(d.error),1);if(d.error==='auth')badAuth();return}
+    loadStu(function(){loadAll(function(){say('تم حفظ بيانات الطالب')})});
+  });
+}
+function verStu(i){
+  var S=STU[i];say('جاري التفعيل...');
+  api(merge({action:'adminVerify',email:S.email},auth()),function(d){
+    if(!d.ok){say(EM(d.error),1);if(d.error==='auth')badAuth();return}
+    loadStu(function(){paint();say('تم تفعيل الحساب')});
+  });
+}
+function enter(d){showApp(true);DATA=d;paint();loadStu(paint)}
 document.getElementById('g-go').onclick=function(){
   var u=document.getElementById('g-u').value.trim(), p=document.getElementById('g-p').value;
   if(!u||!p)return;
-  setCreds(u,p);
-  document.getElementById('g-err').textContent='';
-  api(merge({action:'adminList'},auth()),function(d){
-    if(d.ok){showApp(true);render(d)}
-    else badAuth();
-  });
+  setCreds(u,p);document.getElementById('g-err').textContent='';
+  api(merge({action:'adminList'},auth()),function(d){if(d.ok)enter(d);else badAuth()});
 };
-document.getElementById('app-out').onclick=function(){clearCreds();showApp(false)};
+document.getElementById('app-out').onclick=function(){clearCreds();DATA=null;STU=null;showApp(false)};
 (function(){
   var c=creds();
-  if(c[0]&&c[1]){
-    api(merge({action:'adminList'},auth()),function(d){
-      if(d.ok){showApp(true);render(d)} else if(d.error==='auth'){clearCreds()}
-    });
-  }
+  if(c[0]&&c[1]){api(merge({action:'adminList'},auth()),function(d){if(d.ok)enter(d);else if(d.error==='auth')clearCreds()})}
 })();
 </script>
 </body>

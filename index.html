@@ -362,9 +362,19 @@ footer .wrap{text-align:center}
     <button class="go" id="a-login">دخول</button>
     <p style="text-align:center;margin-top:12px"><button class="lk" onclick="bShow('signup')">حساب جديد؟ سجّل هنا</button></p>
   </div>
+  <div class="bview" id="bv-profile">
+    <h3>أكمل بياناتك</h3>
+    <p class="bst" style="margin-bottom:8px">الاسم ورقم الموبايل مطلوبين عشان تقدر تستعير، وبيظهروا لأمين المكتبة فقط.</p>
+    <div class="berr" id="p-err"></div>
+    <input id="p-name" type="text" placeholder="الاسم الثلاثي" autocomplete="name">
+    <input id="p-phone" type="tel" inputmode="tel" placeholder="رقم الموبايل" autocomplete="tel" dir="rtl">
+    <button class="go" id="p-go">حفظ</button>
+  </div>
   <div class="bview" id="bv-signup">
     <h3>حساب جديد</h3>
     <div class="berr" id="s-err"></div>
+    <input id="s-name" type="text" placeholder="الاسم الثلاثي (يظهر لأمين المكتبة)" autocomplete="name">
+    <input id="s-phone" type="tel" inputmode="tel" placeholder="رقم الموبايل (للتواصل لو اتأخر الإرجاع)" autocomplete="tel" dir="rtl">
     <input id="s-email" type="email" placeholder="البريد الإلكتروني" autocomplete="username">
     <input id="s-pass" type="password" placeholder="كلمة السر (٦ حروف على الأقل)" autocomplete="new-password">
     <button class="go" id="s-go">إنشاء الحساب</button>
@@ -473,14 +483,14 @@ function bEmail(){try{return localStorage.getItem(BKE)||''}catch(e){return ''}}
 function bSave(t,e){try{localStorage.setItem(BKT,t);localStorage.setItem(BKE,e)}catch(x){}}
 function bClear(){try{localStorage.removeItem(BKT);localStorage.removeItem(BKE)}catch(x){}}
 function bMsg(c){
-  return {email:'الإيميل غير صحيح', pw:'كلمة السر لازم ٦ حروف على الأقل', exists:'هذا الإيميل مسجل بالفعل، سجّل دخولك',
+  return {email:'الإيميل غير صحيح', pw:'كلمة السر لازم ٦ حروف على الأقل', name:'اكتب اسمك الثلاثي', phone:'رقم الموبايل غير صحيح', profile:'أكمل الاسم ورقم الموبايل أولًا', exists:'هذا الإيميل مسجل بالفعل، سجّل دخولك',
     code:'الكود غير صحيح', expired:'انتهت صلاحية الكود، سجّل من جديد', auth:'بيانات الدخول غير صحيحة',
     unverified:'الحساب غير مفعّل، فعّله بالكود أولًا', book:'اسم الكتاب مطلوب', net:'مشكلة اتصال، حاول مرة أخرى',
     server:'خطأ في الخادم، حاول مرة أخرى', limit:'وصلت للحد الأقصى (٣ استعارات أو حجوزات مفتوحة). أرجع كتابًا أو ألغِ حجزًا أولًا', date:'تاريخ البداية غير صحيح أو خارج المدة المتاحة', days:'عدد الأيام غير صحيح (من ١ إلى الحد الأقصى المتاح)', loan:'لا يمكن تنفيذ هذا الإجراء'}[c]||'حدث خطأ، حاول مرة أخرى';
 }
 function bToast(t){var e=document.getElementById('btoast');e.textContent=t;e.style.display='block';clearTimeout(bToast.h);bToast.h=setTimeout(function(){e.style.display='none'},3500)}
 function bShow(v){
-  ['auth','signup','verify','mine','confirm'].forEach(function(x){document.getElementById('bv-'+x).classList.toggle('on',x===v)});
+  ['auth','signup','verify','mine','confirm','profile'].forEach(function(x){document.getElementById('bv-'+x).classList.toggle('on',x===v)});
   document.getElementById('bmodal').classList.add('open');
 }
 function bClose(){document.getElementById('bmodal').classList.remove('open')}
@@ -565,6 +575,7 @@ document.getElementById('c-go').onclick=function(){
     }
     else if(d.error==='auth'){ bClear(); bAcct(); afterLogin=pendingBook; bShow('auth'); document.getElementById('a-err').textContent='انتهت الجلسة، سجّل دخولك من جديد'; }
     else if(d.error==='conflict'){ er.textContent='الفترة دي اتحجزت قبل ما تأكد. اختر موعدًا آخر.'; bInfo({ok:true,today:pInfo.today,free:false,nextFree:d.nextFree,maxDays:d.maxDays,ranges:d.ranges}); }
+    else if(d.error==='profile'){ afterLogin=pendingBook; bShow('profile'); document.getElementById('p-err').textContent=bMsg('profile'); }
     else er.textContent=bMsg(d.error);
   });
 };
@@ -573,9 +584,17 @@ document.getElementById('bmodal').addEventListener('click',function(e){if(e.targ
 document.getElementById('s-go').onclick=function(){
   var u=document.getElementById('s-email').value.trim(), p=document.getElementById('s-pass').value;
   document.getElementById('s-err').textContent='';
-  bapi({action:'signup',u:u,p:p},function(d){
+  bapi({action:'signup',u:u,p:p,name:document.getElementById('s-name').value,phone:document.getElementById('s-phone').value},function(d){
     if(d.ok){ pendEmail=u.toLowerCase(); bShow('verify'); }
     else document.getElementById('s-err').textContent=bMsg(d.error);
+  });
+};
+document.getElementById('p-go').onclick=function(){
+  document.getElementById('p-err').textContent='';
+  bapi({action:'profile',t:bTok(),name:document.getElementById('p-name').value,phone:document.getElementById('p-phone').value},function(d){
+    if(d.ok){ bClose(); bToast('تم حفظ بياناتك'); if(afterLogin){var t=afterLogin;afterLogin=null;bRequest(t)} }
+    else if(d.error==='auth'){ bClear(); bAcct(); bShow('auth'); }
+    else document.getElementById('p-err').textContent=bMsg(d.error);
   });
 };
 document.getElementById('v-go').onclick=function(){
@@ -590,7 +609,9 @@ document.getElementById('a-login').onclick=function(){
   document.getElementById('a-err').textContent='';document.getElementById('a-ok').textContent='';
   bapi({action:'login',u:u,p:p},function(d){
     if(d.ok && d.token){
-      bSave(d.token,u.toLowerCase()); bAcct(); bClose();
+      bSave(d.token,u.toLowerCase()); bAcct();
+      if(d.needProfile){ bShow('profile'); document.getElementById('p-err').textContent=''; return; }
+      bClose();
       if(afterLogin){var t=afterLogin;afterLogin=null;bRequest(t)}else bToast('تم تسجيل الدخول');
     }
     else if(d.error==='unverified'){ pendEmail=u.toLowerCase(); bShow('verify'); }
