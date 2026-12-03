@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>إدارة الاستعارة — مكتبة كلية طب الأسنان</title>
+<title>لوحة التحكم — مكتبة كلية طب الأسنان</title>
 <style>
   :root{--teal:#0f6f68;--navy:#0b2f45;--line:#e2e8ea;--muted:#5d6d75;--gold:#c0902f}
   *{box-sizing:border-box}
   body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:#f4f6f5;margin:0;color:#16252e;line-height:1.6}
   header{background:var(--navy);color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px}
   header b{font-size:17px}header a{color:#e9c883;font-size:13px;text-decoration:none}
-  .wrap{max-width:1000px;margin:0 auto;padding:16px}
+  .wrap{max-width:1100px;margin:0 auto;padding:16px}
   .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;box-shadow:0 1px 3px rgba(11,47,69,.06)}
   #gate{max-width:420px;margin:30px auto}
   h2{color:var(--navy);font-size:19px;margin:0 0 12px}
@@ -29,7 +29,7 @@
   .stat{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px}
   .stat b{display:block;font-size:22px;color:var(--navy)}.stat span{font-size:12.5px;color:var(--muted)}
   .stat.bad b{color:#b3261e}
-  .err{color:#b3261e;font-size:13px;min-height:18px}.ok{color:var(--teal);font-size:13px;min-height:18px}
+  .err{color:#b3261e;font-size:13px}.ok{color:var(--teal);font-size:13px}
   .tw{overflow-x:auto}
   table{width:100%;border-collapse:collapse;font-size:13.5px}
   th{background:#eef3f2;color:var(--navy);text-align:start;padding:9px 8px;font-size:13px;white-space:nowrap}
@@ -43,6 +43,11 @@
   input.sn{width:100%;margin-bottom:4px;padding:6px}
   td.ac{white-space:nowrap}
   .hidden{display:none}
+  .bar{height:5px;background:#eef3f2;border-radius:3px;margin-top:5px}.bar i{display:block;height:5px;background:var(--gold);border-radius:3px}
+  .ovg{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;padding:4px 0}
+  .ovc{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#fafcfb}.ovc h3{margin:0 0 8px;font-size:15px;color:var(--navy)}
+  .lst{list-style:none;margin:0;padding:0}.lst li{padding:6px 0;border-bottom:1px solid var(--line);font-size:13.5px}.lst li:last-child{border:0}
+  .tabs button{flex:0 0 auto}.tabs{overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px}
   .foot{color:var(--muted);font-size:12px;margin:16px 0;text-align:center}
   @media(max-width:640px){.wrap{padding:10px}.card{padding:12px}td.ac{white-space:normal}}
 
@@ -68,10 +73,10 @@ body.busy #bbox .go:after{content:"";display:inline-block;width:14px;height:14px
 <div id="ldbar"></div><div id="ldpill"><span class="spin"></span> جاري التحميل…</div>
 <div id="cdlg"><div class="cb"><p id="cdmsg"></p><button class="y" id="cdy">نعم، خروج</button><button class="n" id="cdn">إلغاء</button></div></div>
 
-<header><b>إدارة الاستعارة</b><a href="index.html">رجوع للموقع</a></header>
+<header><b>لوحة تحكم المكتبة</b><a href="index.html">رجوع للموقع</a></header>
 <div class="wrap">
 <div class="card" id="gate">
-  <h2>دخول أمين المكتبة</h2>
+  <h2>دخول لوحة التحكم</h2>
   <div class="err" id="g-err"></div>
   <input id="g-u" type="text" placeholder="اسم المستخدم" value="admin" autocomplete="username">
   <input id="g-p" type="password" placeholder="كلمة السر" autocomplete="current-password">
@@ -80,10 +85,15 @@ body.busy #bbox .go:after{content:"";display:inline-block;width:14px;height:14px
 
 <div class="hidden" id="app">
   <div class="stats" id="stats"></div>
-  <div class="tabs">
-    <button id="t-open" class="on" onclick="tab('open')">الاستعارات والحجوزات الحالية</button>
-    <button id="t-hist" onclick="tab('hist')">السجل (مرتجعة / ملغاة)</button>
-    <button id="t-stu" onclick="tab('stu')">الطلاب المسجلين</button>
+  <div class="tabs" id="tabs">
+    <button id="t-ov" class="on" onclick="tab('ov')">نظرة عامة</button>
+    <button id="t-open" onclick="tab('open')">المستعارة الآن</button>
+    <button id="t-res" onclick="tab('res')">الحجوزات</button>
+    <button id="t-late" onclick="tab('late')">المتأخرة</button>
+    <button id="t-hist" onclick="tab('hist')">السجل</button>
+    <button id="t-bk" onclick="tab('bk')">الكتب</button>
+    <button id="t-stu" onclick="tab('stu')">الطلاب</button>
+    <button id="t-q" onclick="tab('q')">أسئلة الشات</button>
   </div>
   <div class="err" id="app-err"></div><div class="ok" id="app-ok"></div>
   <div class="card">
@@ -101,7 +111,7 @@ var EP='https://script.google.com/macros/s/AKfycbzcai9GtIJzLkIHyyNTd3zoTd6_hx9sR
 var _busyN=0;
 function busy(d){_busyN=Math.max(0,_busyN+d);document.body.classList.toggle('busy',_busyN>0)}
 function bConfirm(msg,yes){var d=document.getElementById('cdlg');document.getElementById('cdmsg').textContent=msg;d.classList.add('open');document.getElementById('cdy').onclick=function(){d.classList.remove('open');yes()};document.getElementById('cdn').onclick=function(){d.classList.remove('open')};d.onclick=function(e){if(e.target===d)d.classList.remove('open')}}
-var KU='libadmin_u', KP='libadmin_p', DATA=null, STU=null, CUR='open';
+var KU='libadmin_u', KP='libadmin_p', DATA=null, STU=null, CUR='ov', QD=null;
 function api(params, done0){
   busy(1);var done=function(r){busy(-1);done0(r)};
   var name='acb'+Math.floor(Math.random()*1e9);
@@ -128,34 +138,68 @@ function EM(c){return EMS[c]||'حصل خطأ، حاول تاني'}
 var STL={active:'مستعار الآن',reserved:'محجوز',returned:'تم الإرجاع',canceled:'ألغاه الطالب',rejected:'ألغته المكتبة'};
 function phone(p){if(!p)return '<span class="st">—</span>';var w=p.replace(/^0/,'20');return '<a class="ph" href="tel:'+esc(p)+'">'+esc(p)+'</a> <a class="st" target="_blank" rel="noopener" href="https://wa.me/'+esc(w)+'">واتساب</a>'}
 function who(L){return '<span class="nm">'+(L.name?esc(L.name):'<span style="color:#b3261e">بدون اسم</span>')+'</span><br><span class="st">'+esc(L.email)+'</span>'}
-function stats(d){
-  var late=0,act=0,res=0;d.loans.forEach(function(L){if(L.overdue)late++;if(L.status==='active')act++;if(L.status==='reserved')res++});
-  document.getElementById('stats').innerHTML='<div class="stat"><b>'+act+'</b><span>مستعار الآن</span></div><div class="stat"><b>'+res+'</b><span>محجوز</span></div><div class="stat'+(late?' bad':'')+'"><b>'+late+'</b><span>متأخر</span></div>'+(STU?'<div class="stat"><b>'+STU.length+'</b><span>طالب مسجّل</span></div>':'');
+function counts(){
+  var late=0,act=0,res=0;DATA.loans.forEach(function(L){if(L.overdue)late++;if(L.status==='active')act++;if(L.status==='reserved')res++});
+  var ret=0;DATA.history.forEach(function(L){if(L.status==='returned')ret++});
+  return {late:late,act:act,res:res,ret:ret,hist:DATA.history.length};
 }
-function renderOpen(){
-  var d=DATA,h='<tr><th>الطالب</th><th>الموبايل</th><th>الكتاب</th><th>الحالة والمواعيد</th><th>إجراءات</th></tr>';
-  d.loans.forEach(function(L){
+function stats(d){
+  var c=counts();
+  var ver=0;if(STU)STU.forEach(function(S){if(S.verified)ver++});
+  document.getElementById('stats').innerHTML='<div class="stat"><b>'+c.act+'</b><span>مستعار الآن</span></div><div class="stat"><b>'+c.res+'</b><span>محجوز</span></div><div class="stat'+(c.late?' bad':'')+'"><b>'+c.late+'</b><span>متأخر</span></div><div class="stat"><b>'+c.ret+'</b><span>تم إرجاعها</span></div>'+(STU?'<div class="stat"><b>'+STU.length+'</b><span>طالب مسجّل ('+ver+' مفعّل)</span></div>':'')+(QD?'<div class="stat"><b>'+QD.total+'</b><span>سؤال للشات</span></div>':'');
+}
+function loansTable(list,withAct,emptyMsg){
+  var h='<tr><th>الطالب</th><th>الموبايل</th><th>الكتاب</th><th>الحالة والمواعيد</th>'+(withAct?'<th>إجراءات</th>':'')+'</tr>';
+  list.forEach(function(L){
     var id=esc(L.id);
     h+='<tr'+(L.overdue?' class="late"':'')+'><td>'+who(L)+'</td><td>'+phone(L.phone)+'</td><td><b>'+esc(L.book)+'</b></td>'
-      +'<td><span class="tag'+(L.overdue?' late':L.status==='reserved'?' res':'')+'">'+(L.overdue?'متأخر':(STL[L.status]||esc(L.status)))+'</span><br><span class="st">طُلب '+esc(L.requested)+'<br>من '+esc(L.start)+' إلى '+esc(L.end)+' ('+esc(L.days)+' يوم)</span></td>'
-      +'<td class="ac"><label class="st">المدة بالأيام <input class="dy" type="number" min="1" max="60" id="dy-'+id+'" value="'+esc(L.days||'')+'"></label><br>'
+      +'<td><span class="tag'+(L.overdue?' late':L.status==='reserved'?' res':(L.status==='returned'||L.status==='canceled'||L.status==='rejected')?' off':'')+'">'+(L.overdue?'متأخر':(STL[L.status]||esc(L.status)))+'</span><br><span class="st">'+(L.requested?'طُلب '+esc(L.requested)+'<br>':'')+'من '+esc(L.start)+' إلى '+esc(L.end)+(L.days?' ('+esc(L.days)+' يوم)':'')+'</span></td>'
+      +(withAct?'<td class="ac"><label class="st">المدة بالأيام <input class="dy" type="number" min="1" max="60" id="dy-'+id+'" value="'+esc(L.days||'')+'"></label><br>'
       +'<button class="sm" data-id="'+id+'" onclick="setDays(this.dataset.id)">حفظ المدة</button> '
-      +'<button class="sm gray" data-id="'+id+'" onclick="act(\'adminReturn\',this.dataset.id,\'تم تسجيل الإرجاع\')">تم الإرجاع</button> '
-      +'<button class="sm red" data-id="'+id+'" onclick="if(confirm(\'إلغاء هذه الاستعارة؟\'))act(\'adminReject\',this.dataset.id,\'تم الإلغاء\')">إلغاء</button></td></tr>';
+      +'<button class="sm gray" data-id="'+id+'" onclick="bConfirm(\'تسجيل إرجاع هذا الكتاب؟\',function(){act(\'adminReturn\',\''+id+'\',\'تم تسجيل الإرجاع\')})">تم الإرجاع</button> '
+      +'<button class="sm red" data-id="'+id+'" onclick="bConfirm(\'إلغاء هذه الاستعارة؟\',function(){act(\'adminReject\',\''+id+'\',\'تم الإلغاء\')})">إلغاء</button></td>':'')+'</tr>';
   });
-  if(!d.loans.length)h='<tr><td class="st">لا توجد استعارات أو حجوزات حالية.</td></tr>';
-  document.getElementById('hint').textContent='الاستعارة تتم تلقائيًا للكتب المتاحة. من هنا تتابع مين استعار، وتعدّل المدة (يوصل الطالب إيميل بالمدة الجديدة)، أو تسجّل الإرجاع. الصفوف الحمراء متأخرة.';
-  document.getElementById('tbl').innerHTML=h;
+  if(!list.length)h='<tr><td class="st">'+emptyMsg+'</td></tr>';
+  return h;
 }
-function renderHist(){
-  var d=DATA,h='<tr><th>الطالب</th><th>الموبايل</th><th>الكتاب</th><th>الحالة والمواعيد</th></tr>';
-  d.history.forEach(function(L){
-    h+='<tr><td>'+who(L)+'</td><td>'+phone(L.phone)+'</td><td><b>'+esc(L.book)+'</b></td><td><span class="tag off">'+(STL[L.status]||esc(L.status))+'</span><br><span class="st">من '+esc(L.start)+' إلى '+esc(L.end)+'</span></td></tr>';
-  });
-  if(!d.history.length)h='<tr><td class="st">السجل فاضي.</td></tr>';
-  document.getElementById('hint').textContent='آخر الاستعارات المنتهية (مرتجعة أو ملغاة).';
-  document.getElementById('tbl').innerHTML=h;
+function setView(hint,html){document.getElementById('hint').textContent=hint;document.getElementById('tbl').innerHTML=html}
+function renderOpen(){setView('الكتب المستعارة حاليًا. عدّل المدة (يوصل الطالب إيميل)، أو سجّل الإرجاع.',loansTable(DATA.loans.filter(function(L){return L.status==='active'}),true,'لا توجد كتب مستعارة حاليًا.'))}
+function renderRes(){setView('طابور الحجوزات: كتب محجوزة لطلاب بتاريخ بداية قادم، مرتبة بحسب تاريخ البداية.',loansTable(DATA.loans.filter(function(L){return L.status==='reserved'}).sort(function(a,b){return a.start<b.start?-1:a.start>b.start?1:0}),true,'لا توجد حجوزات.'))}
+function renderLate(){setView('الاستعارات اللي عدّى موعد إرجاعها. تواصل مع الطالب بالاتصال أو واتساب.',loansTable(DATA.loans.filter(function(L){return L.overdue}),true,'لا توجد استعارات متأخرة.'))}
+function bookAgg(){
+  var m={};
+  function add(L,cur){var k=L.book;if(!m[k])m[k]={book:k,n:0,act:0,res:0,ret:0};m[k].n++;if(cur){if(L.status==='active')m[k].act++;if(L.status==='reserved')m[k].res++}else if(L.status==='returned')m[k].ret++}
+  DATA.loans.forEach(function(L){add(L,1)});DATA.history.forEach(function(L){add(L,0)});
+  return Object.keys(m).map(function(k){return m[k]}).sort(function(a,b){return b.n-a.n});
 }
+function renderBooks(){
+  var a=bookAgg(),h='<tr><th>الكتاب</th><th>مرات الاستعارة</th><th>مستعار الآن</th><th>محجوز</th><th>مرتجع</th></tr>';
+  a.forEach(function(B){h+='<tr><td><b>'+esc(B.book)+'</b></td><td>'+B.n+'</td><td>'+B.act+'</td><td>'+B.res+'</td><td>'+B.ret+'</td></tr>'});
+  if(!a.length)h='<tr><td class="st">لا توجد بيانات استعارة بعد.</td></tr>';
+  setView('أكثر الكتب استعارة (من الاستعارات الحالية والسجل).',h);
+}
+function renderQ(){
+  if(!QD){setView('أكثر الأسئلة اللي الطلاب سألوها للشات.','<tr><td class="st"><span class="spin"></span> جاري التحميل...</td></tr>');return}
+  var mx=1;QD.questions.forEach(function(x){if(x.n>mx)mx=x.n});
+  var h='<tr><th>#</th><th>السؤال</th><th>عدد المرات</th></tr>';
+  QD.questions.forEach(function(x,i){h+='<tr><td>'+(i+1)+'</td><td>'+esc(x.q)+'<div class="bar"><i style="width:'+Math.round(x.n/mx*100)+'%"></i></div></td><td><b>'+x.n+'</b></td></tr>'});
+  if(!QD.questions.length)h='<tr><td class="st">لا توجد أسئلة بعد.</td></tr>';
+  setView('إجمالي الأسئلة: '+QD.total+'. بتتحدّث تلقائيًا كل نص دقيقة.',h);
+}
+function renderOv(){
+  var c=counts(),a=bookAgg().slice(0,5),late=DATA.loans.filter(function(L){return L.overdue}).slice(0,5);
+  var nxt=DATA.loans.filter(function(L){return L.status==='reserved'}).sort(function(x,y){return x.start<y.start?-1:1}).slice(0,5);
+  function lst(arr,f,em){return arr.length?'<ul class="lst">'+arr.map(f).join('')+'</ul>':'<p class="st">'+em+'</p>'}
+  var h='<div class="ovg">'
+   +'<div class="ovc"><h3>متأخرة</h3>'+lst(late,function(L){return '<li><b>'+esc(L.book)+'</b><br><span class="st">'+esc(L.name||L.email)+' — حتى '+esc(L.end)+'</span></li>'},'لا يوجد متأخر ✔')+'</div>'
+   +'<div class="ovc"><h3>الحجوزات القادمة</h3>'+lst(nxt,function(L){return '<li><b>'+esc(L.book)+'</b><br><span class="st">'+esc(L.name||L.email)+' — من '+esc(L.start)+'</span></li>'},'لا توجد حجوزات')+'</div>'
+   +'<div class="ovc"><h3>أكثر الكتب استعارة</h3>'+lst(a,function(B){return '<li><b>'+esc(B.book)+'</b> <span class="tag">'+B.n+'</span></li>'},'لا بيانات بعد')+'</div>'
+   +'<div class="ovc"><h3>أكثر أسئلة الشات</h3>'+(QD?lst(QD.questions.slice(0,5),function(x){return '<li>'+esc(x.q)+' <span class="tag">'+x.n+'</span></li>'},'لا أسئلة بعد'):'<p class="st"><span class="spin"></span> جاري التحميل...</p>')+'</div>'
+   +'</div>';
+  document.getElementById('hint').textContent='ملخص سريع لكل حاجة. اضغط على التبويبات فوق للتفاصيل.';
+  document.getElementById('tbl').innerHTML='<tr><td style="padding:0;border:0">'+h+'</td></tr>';
+}
+function renderHist(){setView('آخر الاستعارات المنتهية (مرتجعة أو ملغاة).',loansTable(DATA.history,false,'السجل فاضي.'))}
 function renderStu(){
   var h='<tr><th>الاسم والموبايل</th><th>الإيميل</th><th>الحساب</th><th>إجراءات</th></tr>';
   if(!STU){document.getElementById('tbl').innerHTML='<tr><td class="st">جاري التحميل...</td></tr>';return}
@@ -169,12 +213,25 @@ function renderStu(){
   document.getElementById('hint').textContent='كل الحسابات المسجلة. لو الطالب ماوصلهوش كود التفعيل (يتشيك على Spam) تقدر تفعّل حسابه من هنا، وتعدّل اسمه أو موبايله.';
   document.getElementById('tbl').innerHTML=h;
 }
+var TABS=['ov','open','res','late','hist','bk','stu','q'];
 function tab(t){
-  CUR=t;['open','hist','stu'].forEach(function(x){document.getElementById('t-'+x).classList.toggle('on',x===t)});
+  CUR=t;TABS.forEach(function(x){document.getElementById('t-'+x).classList.toggle('on',x===t)});
   if(t==='stu'&&!STU){loadStu(renderStu);renderStu();return}
+  if((t==='q'||t==='ov')&&!QD)loadQ();
   paint();
 }
-function paint(){if(!DATA)return;stats(DATA);CUR==='open'?renderOpen():CUR==='hist'?renderHist():renderStu()}
+function paint(){if(!DATA)return;stats(DATA);var f={ov:renderOv,open:renderOpen,res:renderRes,late:renderLate,hist:renderHist,bk:renderBooks,stu:renderStu,q:renderQ}[CUR];f()}
+var QEP='https://script.google.com/macros/s/AKfycbzhl5wFeBb3NqACm-AAhzIuZ_oRtcuAcXubagKz6o9Hg6qk3DZ7Azof__Z8HRvBe9cH/exec';
+function loadQ(){
+  busy(1);
+  window.qCb=function(d){busy(-1);if(d&&typeof d.total!=='undefined'){QD=d;if(DATA)paint()}};
+  var sc=document.createElement('script');
+  sc.src=QEP+'?format=json&callback=qCb&_='+Date.now();
+  sc.onload=function(){sc.remove()};
+  sc.onerror=function(){sc.remove();busy(-1)};
+  document.body.appendChild(sc);
+}
+setInterval(function(){if(DATA&&(CUR==='q'||CUR==='ov')){loadQ()}},30000);
 function loadAll(cb){
   api(merge({action:'adminList'},auth()),function(d){
     if(!d.ok){if(d.error==='auth')badAuth();else say(EM(d.error),1);return}
@@ -217,7 +274,7 @@ function verStu(i){
     loadStu(function(){paint();say('تم تفعيل الحساب')});
   });
 }
-function enter(d){showApp(true);DATA=d;paint();loadStu(paint)}
+function enter(d){showApp(true);DATA=d;paint();loadStu(paint);loadQ()}
 document.getElementById('g-go').onclick=function(){
   var u=document.getElementById('g-u').value.trim(), p=document.getElementById('g-p').value;
   if(!u||!p)return;
