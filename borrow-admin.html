@@ -179,7 +179,7 @@ function loansTable(list,withAct,emptyMsg){
   list.forEach(function(L){
     var id=esc(L.id);
     h+='<tr'+(L.overdue?' class="late"':'')+'><td>'+who(L)+'</td><td>'+phone(L.phone)+'</td><td><b>'+esc(L.book)+'</b></td>'
-      +'<td><span class="tag'+(L.overdue?' late':L.status==='reserved'?' res':(L.status==='returned'||L.status==='canceled'||L.status==='rejected')?' off':'')+'">'+(L.overdue?'متأخر':(STL[L.status]||esc(L.status)))+'</span><br><span class="st">'+(L.requested?'طُلب <bdi>'+esc(L.requested)+'</bdi>+'<br>':'')+'من <bdi>'+esc(L.start)+'</bdi> إلى <bdi>'+esc(L.end)+'</bdi>'+(L.days?' ('+esc(L.days)+' يوم)':'')+'</span></td>'
+      +'<td><span class="tag'+(L.overdue?' late':L.status==='reserved'?' res':(L.status==='returned'||L.status==='canceled'||L.status==='rejected')?' off':'')+'">'+(L.overdue?'متأخر':(STL[L.status]||esc(L.status)))+'</span><br><span class="st">'+(L.requested?'طُلب <bdi>'+esc(L.requested)+'</bdi><br>':'')+'من <bdi>'+esc(L.start)+'</bdi> إلى <bdi>'+esc(L.end)+'</bdi>'+(L.days?' ('+esc(L.days)+' يوم)':'')+'</span></td>'
       +(withAct?'<td class="ac"><label class="st">المدة بالأيام <input class="dy" type="number" min="1" max="60" id="dy-'+id+'" value="'+esc(L.days||'')+'"></label><br>'
       +'<button class="sm" data-id="'+id+'" onclick="setDays(this.dataset.id)">حفظ المدة</button> '
       +'<button class="sm gray" data-id="'+id+'" onclick="bConfirm(\'تسجيل إرجاع هذا الكتاب؟\',function(){act(\'adminReturn\',\''+id+'\',\'تم تسجيل الإرجاع\')})">تم الإرجاع</button> '
