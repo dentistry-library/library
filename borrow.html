@@ -108,7 +108,7 @@ document.getElementById('s-go').onclick=function(){
 };
 document.getElementById('v-go').onclick=function(){
   var c=document.getElementById('v-code').value.trim();
-  api({action:'verify',u:pendEmail,c:c},function(d){
+  api({action:'verify',u:pendEmail,code:c},function(d){
     if(d.ok){ show('v-auth'); document.getElementById('a-ok').textContent='تم تفعيل حسابك — سجّل دخولك'; document.getElementById('a-email').value=pendEmail; }
     else document.getElementById('v-err').textContent=errMsg(d.error);
   });
