@@ -224,6 +224,8 @@ body.busy #bbox .go:after{content:"";display:inline-block;width:14px;height:14px
 #cdlg p{font-size:16px;margin-bottom:16px;color:#16252e}
 #cdlg button{font-family:inherit;font-size:15px;padding:9px 22px;border-radius:8px;cursor:pointer;margin:0 5px;border:1px solid #0f6f68}
 #cdlg .y{background:#0f6f68;color:#fff}#cdlg .n{background:#fff;color:#0f6f68}
+#bv-auth input,#bv-signup input,#bv-profile input,#bv-reset input,#bv-forgot input,#bv-verify input{text-overflow:ellipsis}
+.spamn{background:#fff6dd;border:1px solid #e8d28a;border-radius:8px;padding:8px 10px;font-size:13px;line-height:1.6;margin:0 0 10px}
 </style>
 </head>
 <body>
@@ -395,6 +397,7 @@ body.busy #bbox .go:after{content:"";display:inline-block;width:14px;height:14px
   <div class="bview" id="bv-forgot">
     <h3>استعادة كلمة السر</h3>
     <p class="bst" style="margin-bottom:8px">اكتب إيميلك وهنبعتلك كود من ٦ أرقام.</p>
+    <p class="spamn">⚠ الرسالة ممكن تظهر في <b>Spam</b>. راجع مجلد Spam / Junk، ولو لقيت الرسالة هناك اضغط «إبلاغ أنه ليس بريدًا غير هام» (Not spam) عشان باقي الرسائل توصلك في الوارد.</p>
     <div class="berr" id="f-err"></div>
     <input id="f-email" type="email" placeholder="البريد الإلكتروني" autocomplete="username">
     <button class="go" id="f-go">إرسال الكود</button>
@@ -402,10 +405,11 @@ body.busy #bbox .go:after{content:"";display:inline-block;width:14px;height:14px
   </div>
   <div class="bview" id="bv-reset">
     <h3>كلمة سر جديدة</h3>
-    <p class="bst" style="margin-bottom:8px">لو الإيميل مسجّل عندنا، وصله كود من ٦ أرقام (صالح ٣٠ دقيقة). راجع Spam لو ماوصلش.</p>
+    <p class="bst" style="margin-bottom:8px">لو الإيميل مسجّل عندنا، وصله كود من ٦ أرقام (صالح ٣٠ دقيقة).</p>
+    <p class="spamn">⚠ لو ماوصلش راجع <b>Spam</b> / Junk، ولو لقيت الرسالة هناك اضغط «إبلاغ أنه ليس بريدًا غير هام» (Not spam) عشان باقي الرسائل توصلك في الوارد.</p>
     <div class="berr" id="r2-err"></div>
     <input id="r2-code" type="text" inputmode="numeric" placeholder="الكود" autocomplete="one-time-code">
-    <input id="r2-pass" type="password" placeholder="كلمة السر الجديدة (٦ حروف على الأقل)" autocomplete="new-password">
+    <input id="r2-pass" type="password" placeholder="كلمة السر الجديدة" autocomplete="new-password">
     <button class="go" id="r2-go">حفظ كلمة السر</button>
     <p style="text-align:center;margin-top:12px"><button class="lk" onclick="bForgot()">إرسال كود جديد</button></p>
   </div>
@@ -420,16 +424,17 @@ body.busy #bbox .go:after{content:"";display:inline-block;width:14px;height:14px
   <div class="bview" id="bv-signup">
     <h3>حساب جديد</h3>
     <div class="berr" id="s-err"></div>
-    <input id="s-name" type="text" placeholder="الاسم الثلاثي (يظهر لأمين المكتبة)" autocomplete="name">
-    <input id="s-phone" type="tel" inputmode="tel" placeholder="رقم الموبايل (للتواصل لو اتأخر الإرجاع)" autocomplete="tel" dir="rtl">
+    <input id="s-name" type="text" placeholder="الاسم الثلاثي" autocomplete="name">
+    <input id="s-phone" type="tel" inputmode="tel" placeholder="رقم الموبايل" autocomplete="tel" dir="rtl">
     <input id="s-email" type="email" placeholder="البريد الإلكتروني" autocomplete="username">
-    <input id="s-pass" type="password" placeholder="كلمة السر (٦ حروف على الأقل)" autocomplete="new-password">
+    <input id="s-pass" type="password" placeholder="كلمة السر" autocomplete="new-password">
     <button class="go" id="s-go">إنشاء الحساب</button>
     <p style="text-align:center;margin-top:12px"><button class="lk" onclick="bShow('auth')">عندي حساب بالفعل</button></p>
   </div>
   <div class="bview" id="bv-verify">
     <h3>كود التفعيل</h3>
-    <p style="font-size:14px;margin-bottom:8px">أرسلنا كودًا من ٦ أرقام إلى بريدك (صالح ٣٠ دقيقة). لو لم يصل، راجع Spam.</p>
+    <p style="font-size:14px;margin-bottom:8px">أرسلنا كودًا من ٦ أرقام إلى بريدك (صالح ٣٠ دقيقة).</p>
+    <p class="spamn">⚠ الرسالة غالبًا بتوصل في <b>Spam</b>. راجع مجلد Spam / Junk، ولو لقيت الرسالة هناك اضغط «إبلاغ أنه ليس بريدًا غير هام» (Not spam) عشان باقي الرسائل توصلك في الوارد.</p>
     <div class="berr" id="v-err"></div>
     <input id="v-code" type="text" inputmode="numeric" placeholder="كود التفعيل" autocomplete="one-time-code">
     <button class="go" id="v-go">تفعيل</button>
