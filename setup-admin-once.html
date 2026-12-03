@@ -1,0 +1,9 @@
+<!doctype html><meta charset="utf-8"><title>setup</title>
+<body style="font-family:sans-serif;padding:40px">
+<input id="u" placeholder="u"><br><br>
+<input id="p" type="password" placeholder="p"><br><br>
+<button onclick="go()">setup</button>
+<pre id="out"></pre>
+<script>
+function go(){var ep='https://script.google.com/macros/s/AKfycbzcai9GtIJzLkIHyyNTd3zoTd6_hx9sRJHfm34vs8yp2QQ5H7XDS2yhQwu6i0izhHgdyw/exec';var url=ep+'?action=setupAdmin&setup=85ec76dcc5a10ff933dd254211b608824243d0531885727a&u='+encodeURIComponent(document.getElementById('u').value)+'&p='+encodeURIComponent(document.getElementById('p').value);fetch(url).then(r=>r.text()).then(t=>{document.getElementById('out').textContent=t;});}
+</script>
