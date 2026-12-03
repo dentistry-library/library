@@ -142,7 +142,7 @@ details.art .ab p{margin-bottom:8px}
 
 /* ===== redesign v5 ===== */
 :root{--teal:#0f6f68;--teal-d:#0b2f45;--teal-l:#e8f2f1;--ink:#16252e;--muted:#5d6d75;--line:#e2e8ea;--bg:#f4f6f5;--gold:#c0902f;--sh:0 1px 2px rgba(11,47,69,.06),0 6px 20px rgba(11,47,69,.06)}
-body{background:var(--bg);font-size:16px;line-height:1.8}
+html{scroll-padding-top:120px}body{background:var(--bg);font-size:16px;line-height:1.8}
 .wrap{max-width:1080px;padding:0 20px}
 [data-view]{display:none}
 body[data-v=home] [data-view=home],body[data-v=about] [data-view=about],body[data-v=services] [data-view=services],body[data-v=catalog] [data-view=catalog],body[data-v=reg] [data-view=reg],body[data-v=contact] [data-view=contact]{display:block}
@@ -873,7 +873,7 @@ function route(){
   document.body.setAttribute('data-v',v);
   var as=document.querySelectorAll('.mnav a');for(var i=0;i<as.length;i++){as[i].classList.toggle('on',as[i].getAttribute('data-v')===v)}
   if(v==='catalog'&&!_catDone){_catDone=true;renderCatalog()}
-  if(sc){sc.scrollIntoView()}else{window.scrollTo(0,0)}
+  if(sc){sc.scrollIntoView()}else{window.scrollTo(0,0);setTimeout(function(){window.scrollTo(0,0)},60)}
   var on=document.querySelector('.mnav a.on'),bx=document.querySelector('.mnav .wrap');if(on&&bx){var r=on.getBoundingClientRect(),q=bx.getBoundingClientRect();bx.scrollLeft+=(r.left+r.width/2)-(q.left+q.width/2)}
 }
 window.addEventListener('hashchange',route);
