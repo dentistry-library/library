@@ -71,7 +71,7 @@ var KT='borrow_token', KE='borrow_email';
 var cbn=0, cbs={};
 function api(params, done){
   var name='bcb'+(++cbn);
-  cbs[name]=done;
+  window[name]=function(d){ try{delete window[name]}catch(e){window[name]=null} done(d); };
   params.callback=name;
   var q=Object.keys(params).map(function(k){return k+'='+encodeURIComponent(params[k])}).join('&');
   var s=document.createElement('script');
