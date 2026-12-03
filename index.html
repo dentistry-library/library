@@ -232,6 +232,14 @@ footer{background:var(--teal-d); color:#dcebe8; text-align:center; padding:20px 
     <input id="v-code" type="text" inputmode="numeric" placeholder="كود التفعيل" autocomplete="one-time-code">
     <button class="go" id="v-go">تفعيل</button>
   </div>
+  <div class="bview" id="bv-confirm">
+    <h3>طلب استعارة</h3>
+    <p style="font-size:14px;margin-bottom:6px">الكتاب المطلوب:</p>
+    <p id="c-book" style="direction:ltr;text-align:left;font-weight:600;margin-bottom:12px"></p>
+    <div class="berr" id="c-err"></div><div class="bok" id="c-ok"></div>
+    <button class="go" id="c-go">تأكيد طلب الاستعارة</button>
+    <p style="text-align:center;margin-top:12px"><button class="lk" id="c-mine" onclick="bMine()">طلباتي</button> &nbsp;·&nbsp; <button class="lk" onclick="bClose()">إغلاق</button></p>
+  </div>
   <div class="bview" id="bv-mine">
     <h3>طلباتي واستعاراتي</h3>
     <div class="bst" id="app-who" style="margin-bottom:8px"></div>
@@ -320,7 +328,7 @@ function bMsg(c){
 }
 function bToast(t){var e=document.getElementById('btoast');e.textContent=t;e.style.display='block';clearTimeout(bToast.h);bToast.h=setTimeout(function(){e.style.display='none'},3500)}
 function bShow(v){
-  ['auth','signup','verify','mine'].forEach(function(x){document.getElementById('bv-'+x).classList.toggle('on',x===v)});
+  ['auth','signup','verify','mine','confirm'].forEach(function(x){document.getElementById('bv-'+x).classList.toggle('on',x===v)});
   document.getElementById('bmodal').classList.add('open');
 }
 function bClose(){document.getElementById('bmodal').classList.remove('open')}
@@ -354,14 +362,24 @@ function bLoad(){
   });
 }
 function bCancel(id){bapi({action:'cancel',t:bTok(),id:id},function(){bLoad()})}
+var pendingBook='';
 function bRequest(title){
   if(!bTok()){ afterLogin=title; bShow('auth'); return; }
-  bapi({action:'request',t:bTok(),book:title},function(d){
-    if(d.ok) bToast('تم إرسال طلب الاستعارة، سيصلك إيميل عند الموافقة');
-    else if(d.error==='auth'){ bClear(); bAcct(); afterLogin=title; bShow('auth'); }
-    else bToast(bMsg(d.error));
-  });
+  pendingBook=title;
+  document.getElementById('c-book').textContent=title;
+  document.getElementById('c-err').textContent='';document.getElementById('c-ok').textContent='';
+  document.getElementById('c-go').style.display='';
+  bShow('confirm');
 }
+document.getElementById('c-go').onclick=function(){
+  var btn=this; btn.disabled=true; btn.textContent='جاري الإرسال...';
+  bapi({action:'request',t:bTok(),book:pendingBook},function(d){
+    btn.disabled=false; btn.textContent='تأكيد طلب الاستعارة';
+    if(d.ok){ btn.style.display='none'; document.getElementById('c-ok').textContent='تم إرسال طلبك، وسيصلك إيميل عند الموافقة. تابع حالته من «طلباتي».'; }
+    else if(d.error==='auth'){ bClear(); bAcct(); afterLogin=pendingBook; bShow('auth'); document.getElementById('a-err').textContent='انتهت الجلسة، سجّل دخولك من جديد'; }
+    else document.getElementById('c-err').textContent=bMsg(d.error);
+  });
+};
 function bReq(i,j){bRequest(SECS[i].print[j].title)}
 document.getElementById('bmodal').addEventListener('click',function(e){if(e.target===this)bClose()});
 document.getElementById('s-go').onclick=function(){
